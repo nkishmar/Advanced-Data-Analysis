@@ -1,0 +1,659 @@
+\documentclass[a4paper,14pt]{article}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage [utf8x] {inputenc}
+\usepackage [T2A] {fontenc} 
+\usepackage[english]{babel}
+\usepackage{cmap} 
+\usepackage{ gensymb }
+\usepackage[unicode]{hyperref}
+\usepackage{booktabs}
+\usepackage{ textcomp }
+\usepackage{amssymb}	
+\usepackage{physics}
+\usepackage{rotating}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathdots}
+\usepackage{mathtools}
+\usepackage{rotating}
+\usepackage{float}
+\usepackage{cancel}
+\usepackage{amsmath,amsfonts,amsthm,bm}
+\usepackage{blkarray}
+\usepackage{lscape}
+\usepackage{empheq}
+\usepackage{esint}
+
+\usepackage{showlabels}
+
+\DeclareMathOperator{\arccosh}{arccosh}
+\DeclareMathOperator{\arcsinh}{arcsinh}
+\DeclareMathOperator{\arctanh}{arctanh}
+\DeclareMathOperator{\arcsech}{arcsech}
+\DeclareMathOperator{\arccsch}{arccsch}
+\DeclareMathOperator{\arccoth}{arccoth} 
+
+% вы сможете вставлять картинки командой \includegraphics[width=0.7\textwidth]{ИМЯ ФАЙЛА}
+% получается подключать, как минимум, файлы .pdf, .jpg, .png.
+\usepackage{graphicx}
+% Если вы хотите явно указать поля:
+\usepackage[margin=0.8in]{geometry}
+% Или если вы хотите задать поля менее явно (чем больше DIV, тем больше места под текст):
+% \usepackage[DIV=12]{typearea}
+
+\usepackage{fancyhdr}
+
+\newcommand{\bbR}{\mathbb R}%теперь вместо длинной команды \mathbb R (множество вещественных чисел) можно писать короткую запись \bbR. Вместо \bbR вы можете вписать любую строчку букв, которая начинается с '\'.
+	
+\newcommand{\bbN}{\mathbb N}
+\newcommand{\dif}{hrm{d}}
+\newcommand{\os}{\boldsymbol{\hat{s}}}
+\newcommand{\Hs}{\hat{S}}
+\newcommand{\hs}{\hat{s}}
+\newcommand{\res}{\text{res}}
+\newcommand{\II}{I\! I}
+\newcommand{\up}{\uparrow}
+\newcommand{\dsq}[1]{[\![ #1 ]\!]}
+\newcommand{\dr}[1]{(\!( #1 )\!)}
+\newcommand{\df}[1]{\{\!\!\{ #1 \}\!\!\}}
+\newcommand{\dn}{\downarrow}
+\newcommand{\Lag}{\mathcal{L}}
+\newcommand{\Hl}{\hat{L}}
+\newcommand{\sign}{\text{sign}\,}
+\newcommand{\even}{\text{even}}
+\newcommand{\odd}{\text{odd}}
+\renewcommand{\H}{\mathcal{H}}
+\renewcommand{\O}{\mathcal{O}}
+\newtheorem{Def}{Определение}
+\newcommand{\ol}[1]{\overline{#1}}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\A}{\mathcal{A}}
+\renewcommand{\H}{\mathcal{H}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\Ham}{\hat{\mathcal{H}}}
+\newcommand{\hc}{\hat{c}}
+\newcommand{\hpsi}{\hat{\psi}}
+\newcommand{\phase}{\hat{\varphi}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\bfr}{\bf{r}}
+\newcommand{\bfn}{\bf{n}}
+\newcommand{\bfk}{\bf{k}}
+\newcommand{\vac}{\text{vac}}
+\newcommand{\hgamma}{\hat{\gamma}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\cov}{\mathrm{Cov}}
+
+\usepackage[sep=2pt, offset=1em]{simpler-wick}
+\newcommand\scalemath[2]{\scalebox{#1}{\mbox{\ensuremath{\displaystyle #2}}}}
+\renewcommand{\bf}[1]{\boldsymbol{#1}}
+\newcommand{\average}[1]{\left \langle #1 \right \rangle}
+\pagestyle{fancy}
+\makeatletter % сделать "@" "буквой", а нaе "спецсимволом" - можно использовать "служебные" команды, содержащие @ в названии
+\fancyhead[L]{\footnotesize mk4655}%Это будет написано вверху страницы слева
+\fancyhead[R]{}
+\fancyfoot[L]{\footnotesize \@author}%имя автора будет написано внизу страницы слева
+\fancyfoot[R]{\thepage}%номер страницы —- внизу справа
+\fancyfoot[C]{}%по центру внизу страницы пусто
+
+\renewcommand{\maketitle}{%
+	\noindent{\bfseries\scshape\large\@title\ \mdseries\upshape}\par
+	\noindent {\large\itshape\@author}
+	\vskip 2ex}
+\makeatother
+\def\dd#1#2{\frac{\partial#1}{\partial#2}}
+
+\title{STAT GU4291/GR5291, HW4}
+\author{M.K.} 
+\date{2026}
+
+\numberwithin{equation}{section}
+
+\begin{document}
+\tableofcontents
+\newpage
+	\section{Problem 1: Two-Way Factorial Application}
+	
+	\noindent \textbf{1.i} The general research question is as follows: Does the number of recalled items depend on Age, Recall Condition,  and is there an interaction between these two factors? 
+	
+	\noindent \textbf{1.ii} The appropriate statistical model is a two-factor ANOVA with possible interaction:
+	\begin{align}
+		&Y_{ijk} = \mu + \alpha_i + \beta_j + \gamma_{ij} + \eps_{ijk}, \quad \eps_{ijk} \sim N(0, \sigma^2);\\
+		&i = 1,2, \quad j = 1,2,3,4,5, \quad k = 1, 2, \dots, 10.
+	\end{align}
+	Here the index $i$ distinguishes between Young and Old, $j$ corresponds to different Recall Conditions, and $k$ lists different entries in each block (balanced design).
+	
+	\noindent \textbf{1.iii} The problem states that we can assume that the data is normally distributed. This is a strong assumption, which can be analyzed using multiple box plot on Fig.~\ref{fig:box_plot}. We see that some boxes are highly skewed in one direction, suggesting strong deviations from normal distribution in some age groups under some recall conditions. Furthermore, by studying box plot, we see that under the same recall conditions, age groups have drastically different medians (intention and imagery). This suggests interaction which will be studied later.
+	
+	\begin{figure}[!h] 
+	\centering
+		\includegraphics[width = 0.7\textwidth]{box_plot.pdf}
+		\caption{Box plot for different age groups and recall conditions}
+		\label{fig:box_plot}
+	\end{figure}
+	
+	The assumptions of the ANOVA model can be studied by building the distributions of residuals, shown on Fig.~\ref{fig:QQ}. QQ-plot further solidifies observations about skewness of the data. 
+
+	\begin{figure}[!h] 
+	\centering
+		\includegraphics[width = 0.8\textwidth]{QQ.pdf}
+		\caption{Distributions of the residuals of the fitted model}
+		\label{fig:QQ}
+	\end{figure}
+	\noindent \textbf{1.iv} The primary plot we use to study interaction is shown on Fig.~\ref{fig:interaction}. From it we see that for some recall conditions, the difference in average recalled items differs significantly. This will be studied further.
+	\begin{figure}[!h] 
+	\centering
+		\includegraphics[width = 0.7\textwidth]{interaction.pdf}
+		\caption{Interaction plot}
+		\label{fig:interaction}
+	\end{figure}
+	
+	\noindent \textbf{1.v} We fit the ANOVA model, which results in Table~\ref{tab:anova}. We immediately conclude, that there is a statistically significant difference between the number of recalled items in different age groups. Additionally, there is a statistically significant dependence of the number of recalled items on the exact Recall Condition.
+	
+	Finally, we see that the effects of the interaction is also statistically significant, which requires a more detailed study. 
+	
+	\begin{table}[ht]
+\centering
+\caption{Two-way ANOVA table for the recall experiment}
+\label{tab:anova}
+\begin{tabular}{|c|cccc|}
+\hline
+Source & {Sum Sq} & {df} & {$f_{calc}$} & {p-value} \\
+\hline
+Age ($\alpha_i$)                     & 240.25 & 1.0 & 29.935622 & 3.981352e-07 \\
+Recall Conditions ($\beta_j$)       & 1514.94 & 4.0 & 47.191126 & 2.530147e-21 \\
+Interaction ($\gamma_{ij}$) & 190.30 & 4.0 & 5.927939  & 2.792678e-04 \\
+Residual                     & 722.30 & 90.0 & {--} & {--} \\
+\hline
+\end{tabular}
+\end{table}
+	
+	\noindent \textbf{1.vi} In order to test for simple effects, we fix a certain recall condition, and calculate the contrasts for two age groups, using a t-test. This requires us to do $5$ post-hoc tests, so we would like to control for Family-Wise Error Rate. We do so by using Bonferroni procedure, multiplying p-values by $5$. The results are shown in Table.~\ref{tab:simple}. 
+	
+	After the correction, the only significant simple effect within the significance level of 95\% is that the number of recalled items is larger among young participants under the Intention recall condition. Looking back at Fig.~\ref{fig:interaction}, we see that this interaction is indeed the strongest one, judging from the plot. 
+	
+\begin{table}[ht]
+\centering
+\caption{Simple effects of Age within each recall condition (Bonferroni corrected)}
+\label{tab:simple}
+\begin{tabular}{cccccccc}
+\toprule
+Condition & {Mean Young} & {Mean Old} & {Mean Diff (Y-O)} & {$t$} & {p (uncorrected)} & {p (Bonferroni)} & {Significant} \\
+\midrule
+Adjective & 14.8 & 11.0 & 3.8 & -2.80 & 0.01 & 0.059 & No \\
+Counting  &  6.5 &  7.0 & -0.5 &  0.68 & 0.50 & 1.00 & No \\
+Imagery   & 17.6 & 13.4 & 4.2 & -2.55 & 0.02 & 0.09 & No \\
+Intention & 19.3 & 12.0 & 7.3 & -5.02 & < 0.01 & < 0.01 & Yes \\
+Rhyming   &  7.6 &  6.9 & 0.7 & -0.76 & 0.45 & 1.00 & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+	\section{Problem 2: ANCOVA with Interaction}
+	The model is
+	\begin{align}
+		&Y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \beta_3 x_{i1}x_{i2} + \eps_i, \quad i = 1,\dots, n, \quad \eps_i \sim N(0,\sigma^2);\\
+		&x_{i1} = \begin{cases}
+			1, & \text{drug group}\\
+			0, & \text{control group}
+		\end{cases}, \quad x_{i2} = \text{continuous covariate}.
+	\end{align}
+	Suppose $n = n_C + n_D$, where $n_C$ is the number of cases in control group and $n_D$ is the number of cases in the drug group.
+	
+	\noindent \textbf{2.i} We effectively have two linear regression problems for two groups. 
+	\begin{align}
+		&Y_{i} = \beta_0 + \beta_2 x_{i2} + \eps_i, \quad i \in C;\\
+		&Y_i = \beta_0 + \beta_1 + (\beta_2 + \beta_3) x_{i2} + \eps_i, \quad i \in D.
+	\end{align}
+	These two linear regression models can be fitted separately. For the control group the fitted regression model is
+	\begin{align}
+		\hat{Y}_{C}(x_2) = \ol{y}_C + \hat{\beta}_C(x_2 - \ol{x}_C), \quad \hat{\beta}_C = \frac{S_{xy}^{(C)}}{S_{xx}^{(C)}} = \frac{\sum_{i \in C}(x_{i2} - \ol{x}_C)(Y_i - \ol{y}_C)}{\sum_{i \in C}(x_{i2} - \ol{x}_C)^2}.
+	\end{align}	 
+	Matching to the initial model, we find 
+	\begin{align}
+		\hat{\beta}_0 = \ol{y}_C - \hat{\beta}_C \ol{x}_C, \quad \hat{\beta}_2 = \hat{\beta}_C.
+	\end{align}
+	We now do the same thing with the drug group:
+	\begin{align}
+		\hat{Y}_D(x_2) = \ol{y}_D + \hat{\beta}_D(x_2 - \ol{x}_D), \quad \hat{\beta}_D = \frac{S_{xy}^{(D)}}{S_{xx}^{(D)}} = \frac{\sum_{i \in D}(x_{i2} - \ol{x}_D)(Y_i - \ol{y}_D)}{\sum_{i \in D}(x_{i2} - \ol{x}_D)^2}.
+	\end{align}
+	Matching to the coefficients of the initial problem:
+	\begin{align}
+		\hat{\beta}_0 + \hat{\beta}_1 = \ol{y}_D - \hat{\beta}_D \ol{x}_D, \quad \hat{\beta}_2 + \hat{\beta}_3 = \hat{\beta}_D.
+	\end{align}
+	We have a system of four equations with four unknowns. The solution is written trivially:
+	\begin{align}
+		\boxed{\hat{\beta}_0 = \ol{y}_C - \hat{\beta}_C \ol{x}_C, \quad \hat{\beta}_1 = \ol{y}_D - \ol{y}_C - [\hat{\beta}_D \ol{x}_D -  \hat{\beta}_C \ol{x}_C], \quad \hat{\beta}_2 = \hat{\beta}_C, \quad \hat{\beta}_3 = \hat{\beta}_D - \hat{\beta}_C}
+	\end{align}
+	So the coefficient $\hat{\beta}_3$ is just a difference in the estimated slopes of linear regressions in two groups. Indeed, if there is no interaction, these slopes should be identical.
+	
+	\noindent \textbf{2.ii} We now consider a model in a different parameterization:
+	\begin{align}
+		Y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 u_{i2} + \beta_3 x_{i1}u_{i2}+ \eps_i, \quad i = 1,\dots, n, \quad \eps_i \sim N(0,\sigma^2).
+	\end{align}
+	Here 
+	\begin{align}
+		x_{i1} = \begin{cases}
+			1, & \text{drug group}\\
+			0, & \text{control group}
+		\end{cases}, \quad u_{i2} = x_{i2} - \ol{x}.
+	\end{align}
+	If we substitute the definition of $u_{i2}$, we find
+	\begin{align}
+		&Y_i = \beta_0 + \beta_1 x_{i1} + \beta_2(x_{i2} - \ol{x}) + \beta_3 x_{i1}(x_{i2} - \ol{x})+ \eps_i = \\
+		& = \beta_0 - \beta_2 \ol{x} + (\beta_1 - \beta_3 \ol{x}) x_{i1} + (\beta_2  + \beta_3 x_{i1}) x_{i2} + \eps_i.
+	\end{align}
+	Rewriting the problem through two separate linear regression problems for two groups:
+	\begin{align}
+		&Y_i = \beta_0 - \beta_2 \ol{x}  + \beta_2 x_{i2} + \eps_i, \quad i \in C;\\
+		&Y_i = \beta_0 - \beta_2 \ol{x} + (\beta_1 - \beta_3 \ol{x}) + (\beta_2  + \beta_3 ) x_{i2} + \eps_i, \quad i \in D.
+	\end{align}
+	Writing down the least squares estimators for two models:
+	\begin{align}
+		\hat{\beta}_0 - \hat{\beta}_2 \ol{x} = \ol{y}_C - \hat{\beta}_C \ol{x}_C, \quad \hat{\beta}_2 = \hat{\beta}_C, \quad \hat{\beta}_0 - \hat{\beta}_2 \ol{x} + \hat{\beta}_1 - \hat{\beta}_3 \ol{x} = \ol{y}_D - \hat{\beta}_D \ol{x}_D, \quad \hat{\beta}_2 + \hat{\beta}_3 = \hat{\beta}_D.
+	\end{align}
+	Solving for the coefficients $\beta$:
+	\begin{align}
+		&\boxed{\hat{\beta}_0 = \ol{y}_C - \hat{\beta}_C (\ol{x}_C - \ol{x}),\quad  \hat{\beta}_1 = \ol{y}_D - \ol{y}_C - [\hat{\beta}_D (\ol{x}_D - \ol{x}) - \hat{\beta}_C (\ol{x}_C - \ol{x})], \quad \hat{\beta}_2 = \hat{\beta}_C, \quad \hat{\beta}_3 = \hat{\beta}_D - \hat{\beta}_C}
+	\end{align}
+	
+	\noindent \textbf{2.iii} In both models the estimate $\hat{beta}_2$ dictates the baseline effect of the continuous covariate variable $x_{i2}$, answering the question ``how much the change of the covariate changes the expected outcome in the model without interaction''. The estimate $\hat{\beta}_3$ is also unchanged by centering. It encodes the difference in slopes in the drug and control group, or difference in the sensitivity of the response to the covariate in the drug group and the control group.
+
+	The meaning of the coefficients $\hat{\beta}_0$ and $\hat{\beta}_1$ differs slightly. In the uncentered model $\hat{\beta}_0$ denotes the expected response in the control group at zero covariate. In the centered model, $\hat{\beta}_0$ denotes the expected response when the covariate is equal to the overall mean $x_{i2} = \ol{x}$. 
+	
+	In complete analogy, in uncentered model, the estimate $\hat{\beta}_1$ stands for the treatment effect at $x_{i2} = 0$, but for the centered model it denotes the treatment effect when the continuous covariate is equal to the overall mean $x_{i2} = \ol{x}$.
+	\section{Problem 3: Two-Way Model OLS}
+	Consider the following two-factor model:
+	\begin{align}
+		Y_{ijk} = \mu_{ij} + \eps_{ijk}, \quad \eps_{ijk} \sim N(0,\sigma^2).
+	\end{align}
+	The least squares objective is to minimize the sum of residuals:
+	\begin{align}
+		S(\bf{\mu}) = \sum_{i = 1}^I \sum_{j = 1}^J \sum_{k = 1}^K (Y_{	ijk} - \mu_{ij})^2.
+	\end{align}
+	Taking the derivative with respect to each $\mu_{ij}$, we find:
+	\begin{align}
+		\frac{\partial S}{\partial \mu_{ij}} = - 2 \sum_{k = 1}^K(Y_{ijk} - \mu_{ij}) = 0 \quad \Longrightarrow \hat{\mu}_{ij} = \frac{1}{K}\sum_{k = 1}^K Y_{ijk}.
+	\end{align}
+	We obtained an obvious result that the least squares estimator of the expected cell mean is the sample mean:
+	\begin{align}
+		\boxed{\hat{\mu}_{ij} = \ol{Y}_{ij\cdot}}
+	\end{align}
+	The Hessian is a diagonal matrix, so this is the value maximizing likelihood.
+	\section{Problem 4: Expected mean squares for Random Effects Model}
+	Assume the one-way random effects ANOVA model:
+	\begin{align}
+		Y_{ij} = \mu_i + \eps_{ij}, \quad \mu_i \sim N(\mu, \sigma^2_A), \quad \eps_{ij} \sim N(0, \sigma^2_\eps).
+	\end{align}
+	Calculating
+	\begin{align}
+		&\E[MSA] = \frac{1}{I - 1} \E[SSA] = \frac{J}{I - 1} \sum_{i = 1}^I \E[(\ol{Y}_{i\cdot} - \ol{Y}_{\cdot \cdot})^2 ] = \frac{J}{I - 1}\sum_{i = 1}^I \Big\{\E[(\mu_i - \ol{\mu})^2] + \E[(\ol{\eps_{i\cdot}} - \ol{\eps_{\cdot \cdot}})^2] \Big\} = \\
+		& = \frac{J}{I - 1} \Big\{(I - 1)\sigma^2_A + \frac{I - 1}{J} \sigma^2_{\eps} \Big\} = \sigma_{\eps}^2 + J \sigma^2_A.
+	\end{align}
+	Here we used that $\mu_i$ and $\eps_{ij}$ are independent, so the cross term is zero. Calculating mean squared errors:
+	\begin{align}
+		&\E[MSE] = \frac{1}{IJ - I} \E[SSE] =  \frac{1}{IJ - I} \sum_{i =1}^I \sum_{j = 1}^J \E[(Y_{ij} - \ol{Y}_{i\cdot})^2] = \frac{1}{IJ - I} \sum_{i =1}^I \sum_{j = 1}^J \E[(\eps_{ij} - \ol{\eps}_{i\cdot})^2] = \\
+		& = \frac{1}{IJ - I} \sum_{i =1}^I (J - 1) \sigma_{\eps}^2 = \sigma^2_{\eps}.
+	\end{align}
+	In both derivations we also used that $\sum_j (\eps_{ij} - \ol{\eps}_{i\cdot})^2 / \sigma_{\eps}^2 \sim \chi^2_{J-1}$. 
+	
+	\section{Problem 5: Two-way-Table and Logistic Regression}
+	The logistic statistical model in the case of $2 \times 2$ contingency table can be formulated as
+	\begin{align}
+		\E[Y] = \frac{e^{\beta_0 + \beta_1 x}}{1 + e^{\beta_0 + \beta_1 x}},
+	\end{align}
+	where $Y$ is the categorical response, and $x$ is the categorical data points:
+	\begin{align}
+		Y  = \begin{cases}
+			0, & \text{No marijuana use};\\
+			1, &\text{Marijuana use}.
+		\end{cases} \quad x = \begin{cases}
+			0, & \text{No parental substance use};\\
+			1, &\text{Parental substance use}.
+		\end{cases}
+	\end{align}
+	The Null-hypothesis can be formulated as
+	\begin{align}
+		H_0: \quad e^{\beta_1} = 1.
+	\end{align}
+	The estimation process is included in the accompanying \verb|.ipynb| file. The results are shown in Table~\ref{tab:logistic}
+	
+	\begin{table}[ht]
+\centering
+\caption{Problem 5 regression results: marijuana use on parental substance use}
+\label{tab:logistic}
+\begin{tabular}{|c|ccccc|}
+\hline
+ & {$\hat{\beta}$} & {$\hat{\sigma}_{\hat{\beta}}$} & {$z$} & {$p$-value} & {95\% CI} \\
+\hline
+Intercept ($\beta_0$) & -0.4055 & 0.133 & -3.051 & 0.002 & $[-0.666, -0.145]$ \\
+Parental use ($\beta_1$) & 0.7913 & 0.194 & 4.086 & \textless0.001 & $[0.412, 1.171]$ \\
+\hline
+\end{tabular}
+\end{table}
+We see that the value of the $z$-statistic
+\begin{align}
+	z_{calc} = \frac{\hat{\beta}_1}{\sigma_{\hat{\beta}_1}} \approx 0.7913
+\end{align}
+lies well outside of the 95\% confidence interval. Additionally, we see that the estimated coefficient $\hat{\beta}_1$ is positive. As a result, we conclude that the odds ratio of marijuana use for student who came from a household with
+parental drug \& alcohol use differs significantly from the odds ratio of  marijuana use for student who came from a household in which the use of drug \& alcohol took place, or $e^{\beta_1}$ differs statistically significantly from $1$.
+	\section{Problem 6: Logistic Regression Application}
+	We will fit the following logistic regression model:
+	\begin{align}
+		\E[Y_i] = p_i = \frac{e^{\bf{\beta}^T \bf{X}}}{1 + e^{\bf{\beta}^T \bf{X}}}, \quad \bf{\beta} = \left( 
+			\begin{array}{c}
+				\beta_0\\
+				\beta_1\\
+				\beta_2\\
+				\beta_3
+			\end{array}
+		\right), \quad \bf{X} = \left( 
+			\begin{array}{c}
+				1\\
+				X_1\\
+				X_2\\
+				X_3
+			\end{array}
+		\right).
+	\end{align}
+	\noindent \textbf{6.i} The data fitting process is described in the \verb|.ipynb| file. The results are shown in Table~\ref{tab:flu-logit}. 
+	
+	\begin{table}[!h]
+  \centering
+    \caption{Problem 6 Logistic regression of flu-shot uptake on age, health-awareness
+             index, and gender ($n=159$).}
+    \label{tab:flu-logit}
+    \begin{tabular}{ccccccc}
+      \hline
+      {Predictor} &
+      {$\hat{\beta}$} &
+      {$\hat{\sigma}_{\hat{\beta}}$} &
+      {$z$} &
+      {$p$-value} &
+      {$e^{\hat{\beta}}$} &
+      {95\%\ CI} \\
+      \hline
+Intercept ($\beta_0$) & -1.1772 & 2.9824 & -0.395 & 0.6931 & 0.3082 & [-7.023,\ 4.668] \\
+Age, $X_1$ ($\beta_1$) & 0.0728 & 0.0304 & 2.396 & 0.0166 & 1.0755 & [0.013,\ 0.132] \\
+Health awareness, $X_2$ ($\beta_2$) & -0.0990 & 0.0335 & -2.957 & 0.0031 & 0.9058 & [-0.165,\ -0.033] \\
+Male, $X_3$ ($\beta_3$) & 0.4340 & 0.5218 & 0.832 & 0.4056 & 1.5434 & [-0.589,\ 1.457] \\
+      \hline
+    \end{tabular}
+\end{table}
+
+	\noindent \textbf{6.ii} The exponents $e^{\hat{\beta}}$ are also shown in Table~\ref{tab:flu-logit}. Looking at these numbers, we can conclude that 
+	\begin{itemize}
+		\item Each additional year of age multiplies the odds of vaccination by $e^{0.0728} \approx 1.076$;
+		\item Each additional unit of ``health awareness score'' decreases the odds of vaccination, multiplying it by the factor $e^{-0.099} \approx 0.906$;
+		\item Due to large p-value $p \approx 0.406$, we cannot state that with statistical significance Male patients are more likely to get vaccinated than female ones. The confidence interval contains zero. 
+	\end{itemize}
+	\noindent \textbf{6.iii} The Python package we used provides us the covariance matrix $\Cov[ \hat{\bf{\beta}}]$ of the estimated parameters. The vectors of parameters is, thus, asymptotically distributed as
+	\begin{align}
+		\hat{\bf{\beta}} \sim N\left(\bf{\beta}, \Cov[ \hat{\bf{\beta}}]\right)
+	\end{align}
+	From the linearity, the logit is distributed with the following one-dimensional distribution:
+	\begin{align}
+		\theta_0 = \bf{X}_0^T \hat{\bf{\beta}} \sim N\left(\bf{X}_0^T \bf{\beta}, \bf{X}_0^T \Cov[ \hat{\bf{\beta}}] \bf{X}_0 \right).
+	\end{align}
+	We now use the delta-method with the following function:
+	\begin{align}
+		p(\theta) = \frac{1}{1 + e^{-\theta}}, \quad p'(\theta) = \frac{e^\theta}{(1 + e^{\theta})^2}
+	\end{align}
+	Using $\bf{X}_0^T = (1,55,60,1)$, we find the delta-method 95\% confidence interval:
+	\begin{align}
+		\left(p(\theta_0) - z_{1 - \alpha} \sqrt{\frac{e^{\theta_0}}{(1 + e^{\theta_0})^2} \bf{X}_0^T \Cov[ \hat{\bf{\beta}}] \bf{X}_0},\quad  p(\theta_0) + z_{1 - \alpha} \sqrt{ \frac{e^{\theta_0}}{(1 + e^{\theta_0})^2} \bf{X}_0^T \Cov[ \hat{\bf{\beta}}] \bf{X}_0}   \right)
+	\end{align}
+	Calculating:
+	\begin{align}
+		&\theta_0 = \left(
+			\begin{array}{cccc}
+				1 & 55 & 60 & 1
+			\end{array}
+		 \right) \left(
+		 	\begin{array}{c}
+		 		-1.1772\\
+		 		0.0728\\
+		 		-0.0990\\
+		 		0.434
+		 	\end{array}
+		 \right) = -2.68, \quad p(\theta_0) = 0.0642;\\
+		 &\boxed{P(0.0043 < p(\theta_0) < 0.1241) = 0.95}
+	\end{align}
+	Alternatively, instead of using delta method, we can just map the confidence interval of the logit $\theta_0$. The confidence interval will have the form
+	\begin{align}
+		\left(p\left(\theta_0 - z_{1-\alpha}  \sqrt{\bf{X}_0^T \Cov[ \hat{\bf{\beta}}] \bf{X}_0}\right) , \quad p \left(\theta_0 + z_{1-\alpha} \sqrt{\bf{X}_0^T \Cov[ \hat{\bf{\beta}}] \bf{X}_0} \right) \right)
+	\end{align}
+	Substituting the numbers, we find
+	\begin{align}
+		\left(0.0247, 0.1568 \right)
+	\end{align}
+	
+	\begin{figure}[!t] 
+	\centering
+		\includegraphics[width = 0.7\textwidth]{ROC_curve.pdf}
+		\caption{Problem 6 ROC-curve for the logistic regression statistical model for prediction probability of vaccination}
+		\label{fig:roc_curve}
+	\end{figure}
+	
+	\noindent \textbf{6.iv} The ROC curve is shown on Fig.~\ref{fig:roc_curve}. The ROC-AUC score is $0.822$, suggesting that the model has good predictive power. The curve does not look skewed, which indicates that there is no imbalance between True Positive and False Positive rates. 
+	
+	\section{Problem 7: Iteratively Re-weighted Least Squares}
+	We consider a simple logistic regression model:
+	
+	\begin{align}
+		Y_1, \dots, Y_n \sim \text{Bernoulli}(p_i), \quad p_i = \frac{e^{\beta_0 + \beta_1 x_i}}{1 + e^{\beta_0 + \beta_1 x_i}}, \quad i = 1,2, \dots, n.
+	\end{align}
+	
+	\noindent \textbf{7.i} The log-likelihood for the simple logistic regression is 
+	\begin{align}
+		&\mathcal{L}(\beta_0, \beta_1) = \prod_{i = 1}^n p_i^{y_i} (1 - p_i)^{1 - y_i};\\
+		&l(\beta_0, \beta_1) = \ln \mathcal{L}(\beta_0, \beta_1) = \sum_{i = 1}^n\Big[y_i \ln p_i + (1 - y_i)\ln(1 - p_i) \Big] = \\
+		& = \sum_{i = 1}^n \Big[\ln(1 - p_i) + y_i \ln \left(\frac{p_i}{1 - p_i} \right) \Big] = \sum_{i = 1}^n \Big[\ln(1 - p_i) + y_i (\beta_0 + \beta_1 x_i) \Big]
+	\end{align}
+	
+	\noindent \textbf{7. ii} To calculate the gradients of the log-likelihood, we first calculate the gradients of the probabilities $p_i$, as the log-likelihood depends on the parameters $\beta_0$ and $\beta_1$ through them:
+	\begin{align}
+		\nabla p_i = p_i(1 - p_i) \left( 
+			\begin{array}{c}
+				\partial_{\beta_0} (\beta_0 + \beta_1 x_i)\\
+				\partial_{\beta_1}(\beta_0 + \beta_1 x_i)
+			\end{array}
+		\right) = p_i(1 - p_i) \left( 
+			\begin{array}{c}
+				1\\
+				x_i
+			\end{array}
+		\right) 
+	\end{align}
+	As a result, we get
+	\begin{align}
+		&\nabla l(\beta_0, \beta_1) = \sum_{i = 1}^n \Bigg[- \frac{\nabla p_i}{1 - p_i} + y_i \left( 
+			\begin{array}{c}
+				1\\
+				x_i
+			\end{array}
+		\right)  \Bigg] = \sum_{i = 1}^n \Bigg[- p_i \left( 
+			\begin{array}{c}
+				1\\
+				x_i
+			\end{array}
+		\right)  + y_i \left( 
+			\begin{array}{c}
+				1\\
+				x_i
+			\end{array}
+		\right)  \Bigg] = \\
+		& = \sum_{i = 1}^n  \left( 
+			\begin{array}{c}
+				1\\
+				x_i
+			\end{array}
+		\right)(y_i - p_i) = \bf{X}^T (\bf{y} - \bf{p}).
+	\end{align}
+	
+	\noindent \textbf{7. iii} The Hessian of the log-likelihood is can be found by taking two derivatives with respect to $\beta_0$ and $\beta_1$. Note that the first term containing $y_i$ will be equal to zero.
+	\begin{align}
+		&\frac{\partial}{\partial \beta_0}  \sum_{i = 1}^n  \left( 
+			\begin{array}{c}
+				1\\
+				x_i
+			\end{array}
+		\right)(y_i - p_i) = - \sum_{i = 1}^n  \left( 
+			\begin{array}{c}
+				1\\
+				x_i
+			\end{array}
+		\right) \frac{\partial p_i}{\partial \beta_0} = - \sum_{i = 1}^n \left( 
+			\begin{array}{c}
+				1\\
+				x_i
+			\end{array}
+		\right) p_i(1 - p_i) 1;\\
+		&\frac{\partial}{\partial \beta_1}  \sum_{i = 1}^n  \left( 
+			\begin{array}{c}
+				1\\
+				x_i
+			\end{array}
+		\right)(y_i - p_i) = - \sum_{i = 1}^n  \left( 
+			\begin{array}{c}
+				1\\
+				x_i
+			\end{array}
+		\right) \frac{\partial p_i}{\partial \beta_1} = - \sum_{i = 1}^n \left( 
+			\begin{array}{c}
+				1\\
+				x_i
+			\end{array}
+		\right) p_i(1 - p_i) x_i;\\
+		&H_l(\beta_0, \beta_i) = - \sum_{i = 1}^n \left( 
+			\begin{array}{c}
+				1\\
+				x_i
+			\end{array}
+		\right) p_i(1 - p_i) \left( 
+			\begin{array}{cc}
+				1 & x_i
+			\end{array}
+		\right) = - \bf{X}^T \bf{W} \bf{X}.
+	\end{align} 
+	
+	\noindent \textbf{7.iv} The Newton's method is implemented in the function \verb|IRLS| in the \verb|.ipynb| file. Starting with the $\beta_0 = \beta_1 = 0$, after just $n_{\text{iter}} = 4$ iterations of the Newton's method, we have
+	\begin{align}
+		\hat{\beta}_{0}^{(IRLS)} = - 0.40546, \quad \hat{\beta}_1^{(IRLS)} = 0.79112.
+	\end{align}
+	Comparing to the results shown in Table~\ref{tab:logistic}, we see that these values are impressively close to the ones obtained via Python's \verb|statsmodel.api| package.
+	
+	\section{Problem 8: Mixed Model Estimation and the REML Objective}
+	Here we consider the following two-factor mixed effects ANOVA model:
+	\begin{align}
+		Y_{ijk} = \mu + \alpha_i + \beta_j + \eps_{ijk}, \quad i = 1,2,3, \quad j = 1,2,3,4, \quad k = 1,2,3,4,5.
+	\end{align}
+	Here index $i$ denotes the treatment (dose), index $j$ denotes a hospital, $k$ enumerates patients. Here, also
+	\begin{align}
+		\sum_{i = 1}^3 = \mu + \alpha_i + \beta_j + \eps_{ijk}, \quad \beta_j \sim N(0,\sigma_B^2), \quad \eps_{ijk} \sim N(0,\sigma^2).
+	\end{align}
+	
+	\noindent \textbf{8.i} We start by translating the controlled part of the model:
+	\begin{align}
+		&\bf{X} \bf{\beta} = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2}, \quad i = 1, \dots, 60;\\
+		& x_{i1} = \begin{cases}
+			1, & \text{if observation }i\text{ receives the Low Dose},\\
+			0, & \text{otherwise} 
+		\end{cases} \quad x_{i2} = \begin{cases}
+			1, & \text{if observation }i\text{ receives the High Dose},\\
+			0, & \text{otherwise} 
+		\end{cases} 
+	\end{align}
+	The regression coefficients $\beta$ are connected to the means in groups as
+	\begin{align}
+		\beta_0 = \mu_C, \quad \beta_1 = \mu_L - \mu_C, \quad \beta_2 = \mu_H - \mu_C.
+	\end{align}	 
+	In the fixed-effect design matrix, each row $(1,x_{i1},x_{i2})$ is ordered by hospital, then by treatment within hospital, then by patient. So there are $15$ rows for each hospital: 5 rows $(1,0,0)$, 5 rows $(1,1,0)$, and 5 rows $(1,0,1)$. To write down the design matrix, we introduce the notation
+	\begin{align}
+		\bf{c}_n = \left(
+			\begin{array}{c}
+				c\\
+				c\\
+				\vdots \\
+				c
+			\end{array}
+		\right) \in \mathbb{R}^{n \times 1}
+	\end{align}
+	The design matrix is
+	\begin{align}
+		\bf{X} = \bf{1}_4 \otimes \left( 
+			\begin{array}{ccc}
+				\bf{1}_c & \bf{0}_c & \bf{0}_c \\
+				\bf{1}_c & \bf{1}_c & \bf{0}_c \\
+				\bf{1}_c & \bf{0}_c & \bf{1}_c 
+			\end{array}
+		\right) \in \mathbb{R}^{60 \times 3}
+	\end{align}
+	Now we translate the random effects part. There are four hospitals, each of them gives a random effect $u_1$, $u_2$, $u_3$, or $u_4$ (those are the original $\beta_j$ in the ANOVA model formulation). The random-effects design matrix is
+	\begin{align}
+		\bf{Z} = \hat{I}_4 \otimes \bf{1}_{15} \in \mathbb{R}^{60 \times 4}.
+	\end{align}
+	The marginal covariance matrix is
+	\begin{align}
+		\bf{V} = \sigma_B^2 \bf{Z}\bf{Z}^T + \sigma^2 \hat{I}_{60} \in \mathbb{R}^{60 \times 60}.
+	\end{align}
+	
+	\noindent \textbf{8.ii} We reparameterize the REML objective to enforce the positivity of $\theta_1 = e^{\eta_1} = \sigma^2$ and $\theta_2 = e^{\eta_2} = \sigma_B^2$. The meaning is that $e^{\eta_2}$ is the between-hospital variance: variability from one hospital to another. $e^{\eta_1}$ is the within-hospital (residual) variance. That is, variability form patient to patient after controlling for hospital and treatment. The value $Q(1,1)$ can be calculated as
+	\begin{align}
+		Q(1,1) = 286.99
+	\end{align}
+	
+	\noindent \textbf{8.iii} After optimizing the objective function, we find the optimal weights:
+	\begin{align}
+		\hat{\eta}_1 = 3.136, \quad \hat{\eta}_2 = 3.682.
+	\end{align}
+	This corresponds to the following in-hospital and between-hospital variances:
+	\begin{align}
+		\hat{\sigma}^2 = 23, \quad \hat{\sigma}^2_B = 39.75.
+	\end{align}
+	
+	\noindent \textbf{8.iv} The fixed-effect coefficients are computed to be
+	\begin{align}
+		\hat{\beta}_0 = 120.47, \quad \hat{\beta}_1 = -3.36, \quad \hat{\beta}_2 = -8.37.
+	\end{align}
+	For the hypothesis testing we will also need the covariance matrix of the estimated effects:
+	\begin{align}
+		\Cov[\hat{\bf{\beta}}] = \left(\bf{X}^T \bf{V}^{-1} \bf{X} \right)^{-1} = \left(
+			\begin{array}{ccc}
+				11.09 & -1.15 & -1.15\\
+				-1.15 & 2.30 & 1.15\\
+				-1.15 & 1.15 & 2.30
+			\end{array}
+		\right)
+	\end{align}
+	
+	\noindent \textbf{8.v} Now that the covariance matrix is known, the t-statistics are easily calculated from
+	\begin{align}
+		t_{calc} = \frac{\bf{c}^T \hat{\bf{\beta}} }{\sqrt{\bf{c}^T \Cov[\hat{\bf{\beta}}] \bf{c}}} \sim t_{54}
+	\end{align}
+	
+	\noindent a) To compare the high does vs. control, we take $\bf{c}^T = (0,0,1)$
+	\begin{align}
+		t_{calc} = -5.5, \quad p = 9.9 \cdot 10^{-7}.
+	\end{align}
+	There is a statistically significant difference in blood pressure reduction between the High Dose and Control groups.
+	
+	\noindent b) To compare high dose vs. low dose, we take contrast $\bf{c}^T = (0,-1,1)$:
+	\begin{align}
+		t_{calc} = -3.29, \quad p = 0.0017.
+	\end{align}
+	There is a statistically significant difference in blood pressure reduction between the High Dose and Low Dose groups.
+	
+	\noindent c) We finally construct the contrast vector $\bf{c}^T = (0,1,1)$ to compare the control group to the average of the high does and low dose. 
+	\begin{align}
+		t_{calc} = -4.47, \quad p = 4 \cdot 10^{-5}.
+	\end{align}
+	There is a statistically significant difference in blood pressure reduction between the Control group and the average of the two dose groups.
+\end{document}
