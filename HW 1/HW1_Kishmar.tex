@@ -1,0 +1,426 @@
+\documentclass[a4paper,14pt]{article}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage [utf8x] {inputenc}
+\usepackage [T2A] {fontenc} 
+\usepackage[english]{babel}
+\usepackage{cmap} 
+\usepackage{ gensymb }
+\usepackage[unicode]{hyperref}
+\usepackage{ textcomp }
+\usepackage{amssymb}	
+\usepackage{physics}
+\usepackage{rotating}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathdots}
+\usepackage{mathtools}
+\usepackage{rotating}
+\usepackage{float}
+\usepackage{cancel}
+\usepackage{amsmath,amsfonts,amsthm,bm}
+\usepackage{blkarray}
+\usepackage{lscape}
+\usepackage{empheq}
+\usepackage{esint}
+
+\usepackage{showlabels}
+
+\DeclareMathOperator{\arccosh}{arccosh}
+\DeclareMathOperator{\arcsinh}{arcsinh}
+\DeclareMathOperator{\arctanh}{arctanh}
+\DeclareMathOperator{\arcsech}{arcsech}
+\DeclareMathOperator{\arccsch}{arccsch}
+\DeclareMathOperator{\arccoth}{arccoth} 
+
+% вы сможете вставлять картинки командой \includegraphics[width=0.7\textwidth]{ИМЯ ФАЙЛА}
+% получается подключать, как минимум, файлы .pdf, .jpg, .png.
+\usepackage{graphicx}
+% Если вы хотите явно указать поля:
+\usepackage[margin=0.8in]{geometry}
+% Или если вы хотите задать поля менее явно (чем больше DIV, тем больше места под текст):
+% \usepackage[DIV=12]{typearea}
+
+\usepackage{fancyhdr}
+
+\newcommand{\bbR}{\mathbb R}%теперь вместо длинной команды \mathbb R (множество вещественных чисел) можно писать короткую запись \bbR. Вместо \bbR вы можете вписать любую строчку букв, которая начинается с '\'.
+	
+\newcommand{\bbN}{\mathbb N}
+\newcommand{\dif}{hrm{d}}
+\newcommand{\os}{\boldsymbol{\hat{s}}}
+\newcommand{\Hs}{\hat{S}}
+\newcommand{\hs}{\hat{s}}
+\newcommand{\res}{\text{res}}
+\newcommand{\II}{I\! I}
+\newcommand{\up}{\uparrow}
+\newcommand{\dsq}[1]{[\![ #1 ]\!]}
+\newcommand{\dr}[1]{(\!( #1 )\!)}
+\newcommand{\df}[1]{\{\!\!\{ #1 \}\!\!\}}
+\newcommand{\dn}{\downarrow}
+\newcommand{\Lag}{\mathcal{L}}
+\newcommand{\Hl}{\hat{L}}
+\newcommand{\sign}{\text{sign}\,}
+\newcommand{\even}{\text{even}}
+\newcommand{\odd}{\text{odd}}
+\renewcommand{\H}{\mathcal{H}}
+\renewcommand{\O}{\mathcal{O}}
+\newtheorem{Def}{Определение}
+\newcommand{\ol}[1]{\overline{#1}}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\A}{\mathcal{A}}
+\renewcommand{\H}{\mathcal{H}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\Ham}{\hat{\mathcal{H}}}
+\newcommand{\hc}{\hat{c}}
+\newcommand{\hpsi}{\hat{\psi}}
+\newcommand{\phase}{\hat{\varphi}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\bfr}{\bf{r}}
+\newcommand{\bfn}{\bf{n}}
+\newcommand{\bfk}{\bf{k}}
+\newcommand{\vac}{\text{vac}}
+\newcommand{\hgamma}{\hat{\gamma}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Cov}{\hat{\bf{\Sigma}}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\cov}{\mathrm{Cov}}
+
+\usepackage[sep=2pt, offset=1em]{simpler-wick}
+\newcommand\scalemath[2]{\scalebox{#1}{\mbox{\ensuremath{\displaystyle #2}}}}
+\renewcommand{\bf}[1]{\boldsymbol{#1}}
+\newcommand{\average}[1]{\left \langle #1 \right \rangle}
+\pagestyle{fancy}
+\makeatletter % сделать "@" "буквой", а нaе "спецсимволом" - можно использовать "служебные" команды, содержащие @ в названии
+\fancyhead[L]{\footnotesize mk4655}%Это будет написано вверху страницы слева
+\fancyhead[R]{}
+\fancyfoot[L]{\footnotesize \@author}%имя автора будет написано внизу страницы слева
+\fancyfoot[R]{\thepage}%номер страницы —- внизу справа
+\fancyfoot[C]{}%по центру внизу страницы пусто
+
+\renewcommand{\maketitle}{%
+	\noindent{\bfseries\scshape\large\@title\ \mdseries\upshape}\par
+	\noindent {\large\itshape\@author}
+	\vskip 2ex}
+\makeatother
+\def\dd#1#2{\frac{\partial#1}{\partial#2}}
+
+\title{STAT GU4291/GR5291, HW1}
+\author{M.K.} 
+\date{2026}
+
+\begin{document}
+	\section*{Problem 1}
+		\textbf{The detailed description of the project goal alongside the gathered data is submitted in the separate .pdf file}
+		
+	\section*{Problem 2}
+	For some given sample $x_1, x_2, \dots, x_n$, we want to minimize the function
+	\begin{align}
+		Q = \sum_{i = 1}^n \rho \left(\frac{x_i - \mu}{\sigma} \right)
+	\end{align}	 
+	Taking $\rho(u) = u$, we find
+	\begin{align}
+		Q = \frac{1}{\sigma} \sum_{i = 1}^n |x_i - \mu| = \frac{1}{\sigma}\Bigg\{- \sum_{x_i < \mu}(x_i - \mu) + \sum_{ x_i > \mu}(x_i - \mu)  \Bigg\}
+	\end{align}
+	If there is no such $x_i$ that $x_i = \mu$, the function is differentiable in the point $\mu$. Differentiating with respect to $\mu$:
+	\begin{align}
+		\frac{\partial Q}{\partial \mu} = \frac{1}{\sigma}\Bigg\{\sum_{x_i < \mu}1 - \sum_{x_i > \mu} 1 \Bigg\} = \frac{n_{x_i < \mu} - n_{x_i > \mu}}{\sigma} = 0.
+	\end{align}
+	When requiring $n_{x_i < \mu} = n_{x_i > \mu}$, we require that there is the same number of $x_i$ larger than $\mu$ is the same as the number of $x_i$ smaller than $\mu$. For an odd number of elements in the sample, this can only be achieved by putting $\mu$ to be equal to the element ``in the middle'' of the ordered sample.
+	In short, the value of $\mu$ minimizing the loss function coincides with the sample median $\tilde{x}$.
+	\section*{Problem 3} 
+	3.i Let's prove the linearity of expectation:
+	\begin{align}
+		&\E[Y] = \E[a X + b] = \sum_{\omega \in \Omega}[a X + b](\omega) P(\omega) = \sum_{\omega \in \Omega} [a X(\omega) + b] P(\omega) = \\
+		& = a \sum_{\omega \in \Omega} X(\omega) P(\omega) + b \sum_{\omega \in \Omega} P(\omega) = a \E[X] + b.
+	\end{align}
+	For the variance:
+	\begin{align}
+		&\Var[Y] = \Var[a X + b] = \E[\Big(a X + b - \E[a X + b]\Big)^2] = \\
+		& = \E[(a X + b)^2 - 2 (a X + b) \E[a X + b] + \Big(\E[a X + b] \Big)^2] = \\
+		& = \E[(a X + b)^2] -  \Big(\E[a X + b] \Big)^2  =  \E[a^2 X^2 + 2 a b X  + b^2] - a^2 (\E[X])^2 - 2 a b \E[X] - b^2 = \\
+		& = a^2 \E[X^2] + \cancel{2 a b \E[X] + b^2} - a^2 (\E[X])^2 - \cancel{2 a b \E [X] - b^2} = a^2 \Big\{\E[X^2] - (\E[X])^2 \Big\} = a^2 \sigma^2.
+	\end{align}
+	3.ii Now the standardized random variable. Expectation:
+	\begin{align}
+		\E[Z] = \E \left[\frac{X - \mu}{\sigma} \right] = \frac{1}{\sigma}\E[X - \mu] = \frac{1}{\sigma}\Big(\E[X] - \mu \Big) = \frac{1}{\sigma}\Big(\mu - \mu \Big) = 0. 
+	\end{align}
+	Variance:
+	\begin{align}
+		&\Var[Z] = \Var\left[\frac{X -\mu}{\sigma} \right] = \frac{1}{\sigma^2} \Big\{\E[(X - \mu)^2] - \cancel{\Big( \E[X - \mu] \Big)^2} \Big\} = \frac{1}{\sigma^2} \underbrace{\Big(\E[X^2] - \mu^2  \Big)}_{\sigma^2} = 1.
+	\end{align}
+	3.iii This identity was a byproduct in the derivation of the previous one:
+	\begin{align}
+		\E[(X - \mu)^2] = \E[X^2 - 2 \mu X + \mu^2] = \E[X^2] - 2 \mu \E[X] + \mu^2 = \E[X^2] - \mu^2.
+	\end{align}
+	3.iv Now the identities for the sample mean:
+	\begin{align}
+		\ol{y} = \frac{1}{n}\sum_{i = 1}^n (c x_i + d) = c \underbrace{\sum_{i = 1}^n \frac{x_i}{n}}_{\ol{x}} + d \underbrace{\sum_{i = 1}^n \frac{1}{n}}_{1} = c \ol{x} + d
+	\end{align}
+	\begin{align}
+		&s_y^2 = \frac{1}{n-1}\sum_{i = 1}^n (y_i - \ol{y})^2 = \frac{1}{n-1}\sum_{i = 1}^n (y_i^2 - 2 y_i \ol{y} + \ol{y}^2) = \\
+		& = \frac{1}{n-1}\sum_{i = 1}^n y_i^2 - \frac{n}{n-1} \ol{y}^2 = \frac{1}{n-1}\sum_{i = 1}^n(c x_i + d)^2 - \frac{1}{n(n-1)}\sum_{i,j = 1}^n (c x_i + d)(c x_j + d) = \\
+		& = \frac{1}{n - 1} \sum_{i = 1}^n (c^2 x_i^2 + \cancel{2 c d x_i} + \cancel{d^2}) - \frac{1}{n(n-1)}\sum_{i,j = 1}^n (c^2 x_i x_j + \cancel{c d x_i + c d x_j} + \cancel{d^2}) = \\
+		& = \frac{c^2}{n - 1}\sum_{i = 1}^n x_i^2 - n \frac{c^2}{(n - 1)} \ol{x}^2 = \frac{c^2}{n - 1}\sum_{ i = 1}^n (x_i^2 - \ol{x}^2) = \frac{c^2}{n - 1}\sum_{ i = 1}^n (x_i^2 -  2 \ol{x} \cdot \sum_{i = j}^n \frac{x_j}{n}  + \ol{x}^2) = \\
+		& = \frac{c^2}{n - 1}\sum_{ i = 1}^n (x_i^2 -  2 \ol{x} x_i  + \ol{x}^2) = \frac{c^2}{n - 1}\sum_{ i = 1}^n (x_i - \ol{x})^2 = c^2 s_x^2. 
+	\end{align}
+	3.v Standardized sample mean:
+	\begin{align}
+		\ol{t} = \frac{1}{n}\sum_{i = 1}^n \frac{x_i - \ol{x}}{s_x} = \frac{1}{s_x} \Bigg(\sum_{ i = 1}^n \frac{x_i}{n} - \ol{x} \Bigg) = \frac{\ol{x} - \ol{x}}{s_x} = 0.
+	\end{align}
+	Sample variance of $t$:
+	\begin{align}
+		s_t^2 = \frac{1}{n-1}\sum_{i = 1}^n (t_i - \underbrace{\ol{t}}_0)^2 = \frac{1}{n-1}\sum_{i = 1}^n t_i^2 = \frac{1}{s_x^2} \underbrace{\frac{1}{n - 1}  \sum_{i = 1}^n (x_i - \ol{x})^2}_{s_x^2} = 1.
+	\end{align}
+	3.vi Finally, this sum:
+	\begin{align}
+		&S_{xx} = \sum_{i = 1}^n (x_i - \ol{x})^2 = \sum_{ i =1}^n(x_i^2 - 2 x_i \ol{x} + \ol{x}^2) = \sum_{ i =1}^n x_i^2 - 2 \ol{x} \sum_{i = 1}^n x_i + n \ol{x}^2 = \\
+		& = \sum_{i = 1}^n x_i^2 - n \ol{x}^2 = \sum_{i = 1}^n x_i^2 - \frac{1}{n}\left(\sum_{i = 1}^n x_i \right)^2.
+	\end{align}
+	\section*{Problem 4}
+	PDF:
+	\begin{align}
+		f(x_i|\lambda) = \begin{cases}
+			\lambda e^{- \lambda x_i}, & x \geq 0,\\
+			0, & \text{otherwise}
+		\end{cases}
+	\end{align}
+	4.i The first population moment of the distribution:
+	\begin{align}
+		\E[X] = \lambda \int \limits_0^{+\infty} dx\, x \, e^{- \lambda x} = \frac{1}{\lambda}.
+	\end{align}
+	Equating it to the first population moment:
+	\begin{align}
+		\E[X] = \ol{X} \quad \Longrightarrow \quad \hat{\lambda}_{MOM} = \frac{1}{\ol{X}}.
+	\end{align}
+	4.ii The likelihood function:
+	\begin{align}
+		&\mathcal{L}(\lambda|X_1,\dots,X_n) = \prod_{i = 1}^n f(X_i|\lambda), \quad l(\lambda|X_1,\dots,X_n) = \sum_{i = 1}^n \ln f(X_i|\lambda) = n \ln \lambda - \lambda \sum_{ i = 1}^n X_i, \quad X_i \geq 0;\\
+		& \frac{\partial \ln l (\lambda|\dots)}{\partial \lambda} = \frac{n}{\lambda} - n \ol{X}.
+	\end{align}
+	Equating the derivative to zero:
+	\begin{align}
+		\hat{\lambda}_{MLE} = \frac{1}{\ol{X}}.
+	\end{align}
+	4.iii Before doing the delta-method, we start by writing
+	\begin{align}
+		\E[X_i] = 1/\lambda, \quad \Var[X_i] = 1/\lambda^2, \quad \E[\ol{X}] = \frac{1}{\lambda}, \quad \Var[\ol{X}] = \frac{1}{n \lambda^2}
+	\end{align}
+	So the convergence of the Z-score:
+	\begin{align}
+		Z = \frac{\ol{X} - \frac{1}{\lambda}}{\frac{1}{\lambda \sqrt{n}}} \xrightarrow{d} \mathcal{N}(0,1), \quad \sqrt{n}\Big(\ol{X} - \frac{1}{\lambda} \Big) \xrightarrow{d} \mathcal{N}\Big(0, \frac{1}{\lambda^2}\Big).
+	\end{align}
+	The function distribution of which we are interested in, in order to find the distribution of $\hat{\lambda}_{MLE}$ is 
+	\begin{align}
+		g(u) = \frac{1}{u}, \quad g'(u) = - \frac{1}{u^2}.
+	\end{align}
+	Using the Delta Method theorem:
+	\begin{align}
+		\sqrt{n}\Big(\hat{\lambda}_{MLE} - \lambda \Big) \xrightarrow{d} \mathcal{N}(0, \lambda^2).
+	\end{align}
+	Using Slutsky's theorem:
+	\begin{align}
+		\frac{\hat{\lambda}_{MLE} - \lambda}{\dfrac{\hat{\lambda}_{MLE}}{\sqrt{n}}} \xrightarrow{d} \mathcal{N}(0,1).
+	\end{align}
+	4.iv The $(1 - \alpha) \cdot 100\%$ confidence interval is expressed through the quantiles $z_{\alpha/2}$, which are defined as
+	\begin{align}
+		\int \limits_{-z_{\alpha/2}}^{z_{\alpha/2}} \frac{dx}{\sqrt{2\pi}} e^{-x^2/2} = 1 - \alpha.
+	\end{align}
+	We get the following frequentist confidence interval:
+	\begin{align}
+		P\Bigg(- z_{\alpha/2} < \frac{\hat{\lambda}_{MLE} - \lambda}{\dfrac{\hat{\lambda}_{MLE}}{\sqrt{n}}} < z_{\alpha/2} \Bigg) = 1 - \alpha.
+	\end{align}
+	Isolating $\lambda$:
+	\begin{align}
+		P \Bigg(\hat{\lambda}_{MLE} - z_{\alpha/2} \dfrac{\hat{\lambda}_{MLE}}{\sqrt{n}} < \lambda < \hat{\lambda}_{MLE} + z_{\alpha/2} \dfrac{\hat{\lambda}_{MLE}}{\sqrt{n}}  \Bigg) = 1 - \alpha. 
+	\end{align}
+	We can also express $\hat{\lambda}_{MLE}$ through the sample mean:
+	\begin{align}
+		P \Bigg(\frac{1}{\ol{X}} - z_{\alpha/2} \dfrac{1}{\ol{X}\sqrt{n}} < \lambda < \frac{1}{\ol{X}} + z_{\alpha/2} \dfrac{1}{\ol{X}\sqrt{n}}  \Bigg) = 1 - \alpha.
+	\end{align}
+	\noindent 4.v The theoretical value of $p$ is
+	\begin{align}
+		p = P(X > 1) = \lambda \int \limits_{1}^{+\infty} dx \, e^{- \lambda x} = e^{-\lambda }. \label{eq:3}
+	\end{align}
+	Although here the formula is simple, if  we cannot directly express $\lambda$ as a function of $p$ in order to find $f(x_i|p)$, we can formally write the expectation as
+	\begin{align}
+		&\mathcal{L}(p|X_1,\dots,X_n) = \prod_{i = 1}^n f(X_i|\lambda(p)), \quad l(p|X_1, \dots, X_n) = n \ln \lambda(p) - \lambda(p) \sum_{i = 1}^n X_i;\\
+		&\frac{\partial l(p|X_1, \dots, X_n)}{\partial p} = \frac{n}{\lambda(p)} \frac{ \partial \lambda(p)}{\partial p} - \frac{\partial \lambda(p)}{\partial p}\sum_{i = 1}^n X_i = \frac{\partial \lambda(p)}{\partial p} \Bigg[\frac{n}{\lambda(p)} - \sum_{i = 1}^n X_i \Bigg].
+	\end{align}
+	We find the derivative $\partial \lambda/\partial p$ by differentiating \eqref{eq:3}:
+	\begin{align}
+		1 = - \frac{\partial \lambda}{\partial p} e^{-\lambda}, \quad \frac{\partial \lambda(p)}{\partial p} = - e^{\lambda}.
+	\end{align}
+	We see that the derivative does not have a zero as a function of $\lambda$. So we conclude that the derivative becomes zero only at $\hat{\lambda}_{MLE}$. Thus, the MLE estimator of $p$ is
+	\begin{align}
+		\hat{p}_{MLE} = e^{- \hat{\lambda}_{MLE}} = e^{-1/\ol{X}}.
+	\end{align}
+	4.vi The asymptotic distribution is found from the distribution of the Z-score using Delta Method with the function
+	\begin{align}
+		h(u) = e^{-1/u}, \quad h'(u) = - \frac{e^{-1/u}}{u^2}, \quad [h'(1/\lambda)]^2 = \lambda^4 e^{-2 \lambda}.
+	\end{align}
+	The estimator $\hat{p}_{MLE}$ converges in distribution to
+	\begin{align}
+		\sqrt{n}(\hat{p}_{MLE} - p ) \xrightarrow{d} \mathcal{N}\Bigg(0, \lambda^4 e^{-2 \lambda}   \Bigg).
+	\end{align}
+	Using Slutsky's theorem:
+	\begin{align}
+		\dfrac{\hat{p}_{MLE} - p}{\frac{\hat{\lambda}^2_{MLE} e^{-\hat{\lambda}_{MLE}} }{\sqrt{n}}} \xrightarrow{d} \mathcal{N}(0,1)
+	\end{align}
+	
+	\noindent 4.vii 
+	This allows us to immediately write down the confidence interval:
+	\begin{align}
+		P\Bigg(\hat{p}_{MLE} - z_{\alpha/2} \frac{\hat{\lambda}^2_{MLE} e^{- \hat{\lambda}_{MLE}}}{\sqrt{n}} < p < \hat{p}_{MLE} + z_{\alpha/2} \frac{\hat{\lambda}^2_{MLE} e^{- \hat{\lambda}_{MLE}}}{\sqrt{n}} \Bigg) = 1 - \alpha
+	\end{align}
+	Expressing $\hat{p}_{MLE}$ through $\hat{\lambda}_{MLE}$:
+	\begin{align}
+		P\Bigg( e^{- \hat{\lambda}_{MLE}} - z_{\alpha/2} \frac{\hat{\lambda}^2_{MLE} e^{- \hat{\lambda}_{MLE}}}{\sqrt{n}} < p < e^{- \hat{\lambda}_{MLE}} + z_{\alpha/2} \frac{\hat{\lambda}^2_{MLE} e^{- \hat{\lambda}_{MLE}}}{\sqrt{n}} \Bigg) = 1 - \alpha.
+	\end{align}
+	Finally, we can express $\hat{\lambda}_{MLE}$ through the population mean:
+	\begin{align}
+		P\Bigg( e^{- 1/\ol{X}} - z_{\alpha/2} \frac{ e^{-1/\ol{X}}}{\ol{X}^2 \sqrt{n}} < p < e^{- 1/\ol{X}} + z_{\alpha/2} \frac{ e^{- 1/\ol{X}}}{\ol{X}^2 \sqrt{n} } \Bigg) = 1 - \alpha.
+	\end{align}
+	\section*{Problem 5 (the first one)}
+	\textbf{The .ipynb notebook is submitted separately}
+	
+	\noindent Random sample $X_1, \dots, X_n$ from Unif$(0,\theta)$:
+	\begin{align}
+		f(x_i|\theta) = \frac{1}{\theta} I_{[0,\theta]}(x_i).
+	\end{align}
+	We now consider
+	\begin{align}
+		\hat{\theta} = T_n = \max \{X_i\}.
+	\end{align}
+	5.i The PDF is derived from CDF as
+	\begin{align}
+		&F_n(y|\theta) = P(T_n \leq y) = P\Big(\{X_1 \leq y\} \cap \dots \cap \{X_n \leq y\}  \Big) = \prod_{i = 1}^n P(X_i \leq y) = \left[F_1(y) \right]^n = \frac{y^n}{\theta^n} I_{[0,\theta]}(y);\\
+		&f_n(y|\theta) = \frac{dF_n}{dy} = n \frac{y^{n-1}}{\theta^n} I_{[0,\theta]}(y).
+	\end{align}
+	5.ii The expectation of $T_n$ is
+	\begin{align}
+		\E[T_n] = \int \limits_{-\infty}^{+\infty} dy\, y\,f_n(y|\theta) = n \int \limits_{0}^{\theta} dy \frac{y^n}{\theta^n} = \frac{n}{n + 1} \theta.
+	\end{align}
+	\noindent 5.iii The bias of the estimate $T_n$ of the parameter $\theta$ is
+	\begin{align}
+		\E[T_n] - \theta = - \frac{\theta}{n},
+	\end{align}
+	meaning we will underestimate the true value, as expected.
+	
+	\noindent 5.iv For the data from the .csv file, we find the bias estimates
+	
+	\begin{align}
+		\E[\hat{\theta} - \theta] \Bigg|_{\text{Bootstrap}} = - 0.039, \quad \E[\hat{\theta} - \theta] \Bigg|_{\text{Jackknife}} = - 0.091, \quad \E[\hat{\theta} - \theta] \Bigg|_{\text{True}} = - 0.016.
+	\end{align}
+
+	
+	\noindent 5.v We now use the bootstrap bias estimate
+	\begin{align}
+		\E[\hat{\theta}_B - \theta] \approx \hat{\theta}^* - \max \Big\{X_1, \dots, X_n \Big\}, \quad \hat{\theta}^* = \sum_{b = 1}^B \hat{\theta}^*(b)/B,
+	\end{align}
+	where $\hat{\theta}^*(b)$ is the estimate of the parameter from the Bootstrap sample number $b$. We use the bootstrap method with $B = 1000$. 
+	
+	\begin{center}
+		\includegraphics[width = 0.7\textwidth]{bias1.pdf}
+	\end{center}
+	
+	We see that the bootstrap estimate is off, compared to the Jackknife method. This is easy to understand. One of the criterion for the application of the bootstrap method is that the estimator is a ``well-behaved'' function of the sample. For the maximum function, this is clearly not the case. We see, that the probability that we do not select the maximum element when generating a bootstrap sample is
+	\begin{align}
+		P(\text{max element not chosen}) = \left(1 - \frac{1}{n} \right)^n \approx e^{-1}.
+	\end{align}
+	So we will remove the maximum element with the probability $0.367879..$. Notice that this limit is finite with $n \rightarrow + \infty$! 
+	
+	On one hand, it does not make sense: we should clearly overestimate the bias (in terms of the absolute value) when we are doing this, but from the figure,  we see that it is not the case. 
+	
+	This has a simple explanation: the used estimator is also biased. If we try to plot histograms of the ``$\text{estimator} - \text{true value}$'', we will get 
+	\begin{center}
+		\includegraphics[width = 0.7\textwidth]{bias2.pdf}
+	\end{center}
+	We see that the bootstrap estimator underestimates the real more than the jackknife method. Jackknife, on the other hand, is more robust, because we will take each element exactly one time. (On this particular picture green and red lines have overlapped)
+	\section*{Problem 5 (the second one)} 
+	We have i.i.d. Poisson($\lambda$) random variables $X_1, X_2, \dots, X_n$, so 
+	\begin{align}
+		P(X_i = k|\lambda) = \frac{\lambda^{k}}{k!} e^{-\lambda}.
+	\end{align}
+	1.i If we assume the estimator of $\theta$ to be unbiased, the numerator of the Cramer--Rao bound will return
+	\begin{align}
+		\E_\lambda[\theta ] = e^{-\lambda}, \quad \left(\frac{d}{d \lambda} \E_\lambda[\hat{\theta} ]\right)^2 = e^{-2 \lambda}
+	\end{align}
+	 To find the denominator, we calculate Fisher information. For a single random variable:
+	\begin{align}
+		I_1(\lambda) = - \E_\lambda\left(\frac{\partial^2}{\partial \lambda^2} \ln P(X_1|\lambda) \right) =  - \E_\lambda\left[\frac{\partial^2}{\partial \lambda^2} \left(X_1 \ln \lambda - \lambda - \ln X_1! \right) \right] = \frac{\E_\lambda[X_1]}{\lambda^2} = \frac{1}{\lambda}.
+	\end{align}
+	For $n$ of those:
+	\begin{align}
+		I_n(\lambda) = n I_1(\lambda) = \frac{n}{\lambda}.
+	\end{align}
+	The Cramer--Rao bound for the variance of the estimator $\theta$ is
+	\begin{align}
+		\Var(\hat{\theta}) \geq \frac{n}{\lambda} e^{-2 \lambda} \label{eq:2}
+	\end{align}
+	for an unbiased estimator.
+	
+	\noindent 2.ii Let us do an MLE for $\lambda$. The likelihood function:
+	\begin{align}
+		\mathcal{L}(\lambda|X_1,\dots,X_n) = \prod_{i = 1}^n P(X_i|\lambda) =  \frac{\lambda^{\sum_{i = 1}^n X_i}}{\prod_{i = 1}^n X_i!} e^{-\lambda n}, \quad l(\lambda|X_1, \dots, X_n) = - \lambda n + \left(\sum_{i = 1}^n X_i \right) \ln \lambda - \sum_{i = 1}^n \ln X_i!
+	\end{align}
+	Maximizing the log-likelihood:
+	\begin{align}
+		\frac{\partial l(\lambda|\dots)}{\partial \lambda} = - n + \frac{1}{\lambda} \sum_{i = 1}^n X_i, \quad \hat{\lambda} = \ol{X}.
+	\end{align}
+	The MLE estimator of $\lambda$ can be now used to write down the estimator of $\theta$ as 
+	\begin{align}
+		\hat{\theta} = g(\hat{\lambda}) = \exp \left(- \frac{1}{n} \sum_{i = 1}^n X_i \right) = \prod_{i = 1}^n e^{- X_i/n}.
+	\end{align}
+	First, let us find the expectation and the variance of the found estimator $\hat{\theta}$:
+	\begin{align}
+		&\E[\hat{\theta}] = \E\left[\prod_{i = 1}^n e^{-X_i/n} \right] = \prod_{i = 1}^n \E\left[e^{-X_i/n} \right] = \prod_{i = 1}^n \sum_{k = 0}^{\infty} e^{-k / n} P(X_i = k|\lambda) = \prod_{i = 1}^n \sum_{k = 0}^{\infty} e^{-k / n} \frac{\lambda^k}{k!} e^{-\lambda} = \\
+		& = \Bigg\{\prod_{i = 1}^n \sum_{k = 0}^{\infty} \left[\lambda e^{-1/n} \right]^k \frac{e^{-\lambda}}{k!} \Bigg\}^n = e^{n \lambda [  e^{-1/n} - 1]}.
+	\end{align}
+	Notice, how in the limit of $n \rightarrow \infty$, we have
+	\begin{align}
+		\E[\hat{\theta}] = \exp \left\{n \lambda \left[1 - \frac{1}{n} + \frac{1}{2 n^2} +\O\left(\frac{1}{n^3} \right) - 1 \right] \right\} = e^{- \lambda}\left[1 + \frac{\lambda}{2n} + \O\left(\frac{\lambda}{n^2}, \frac{\lambda^2}{n^2} \right)\right],
+	\end{align}
+	so the bias of this estimate 
+	\begin{align}
+		\text{Bias}[\hat{\theta}] = \frac{\lambda}{2n} e^{- \lambda}\left[1 + \O\left(\frac{1}{n}, \frac{\lambda}{n} \right)\right] \xrightarrow{n \rightarrow \infty} 0
+	\end{align}
+	To find the variance, we find an expectation of the square:
+	\begin{align}
+		&\E[\hat{\theta}^2] =  \prod_{i = 1}^n \E\left[e^{-2X_i/n} \right] = \prod_{i = 1}^n \sum_{k = 0}^{\infty} e^{-2k / n} P(X_i = k|\lambda) = \prod_{i = 1}^n \sum_{k = 0}^{\infty} e^{-2k / n} \frac{\lambda^k}{k!} e^{-\lambda} = \\
+		& = \Bigg\{\prod_{i = 1}^n \sum_{k = 0}^{\infty} \left[\lambda e^{-2/n} \right]^k \frac{e^{-\lambda}}{k!} \Bigg\}^n = e^{n \lambda [  e^{-2/n} - 1]}.
+	\end{align}
+	The variance is
+	\begin{align}
+		\Var[\hat{\theta}] = \E[\hat{\theta}^2] - \left(\E[\hat{\theta}]\right)^2 = e^{n \lambda [  e^{-2/n} - 1]} - e^{2n \lambda [  e^{-1/n} - 1]}
+	\end{align}
+	In the limit $n \rightarrow \infty$ we find that the variance is
+	\begin{align}
+		\Var[\hat{\theta}] = \frac{\lambda}{n} e^{-2 \lambda} \left[1 + \frac{3 \lambda - 2}{2 n}  + \O\left(\frac{1}{n^2} \right)\right] \label{eq:1}
+	\end{align}
+	Alternatively, we could have written the asymptotic distribution law using CLT. We know that
+	\begin{align}
+		\sqrt{n}(\ol{X} - \lambda) \xrightarrow{d} \N(0, \lambda).
+	\end{align}
+	Using the Delta Method theorem for the function $g(u)$, we find
+	\begin{align}
+		&g(u) = e^{-u}, \quad g'(u) = - e^{-u};\\
+		&\sqrt{n}[g(\ol{X}) - g(\lambda)] = \sqrt{n}[e^{- \ol{X}} - e^{-\lambda}] \xrightarrow{d} \N\left(0, \lambda e^{- 2 \lambda}\right)
+	\end{align}
+	So the variance coincides with the one found in \eqref{eq:1}
+	
+	\noindent 3.iii Now that we have a specific form of the estimator, we can specify the numerator of the Cramer--Rao inequality:
+	\begin{align}
+		\left(\frac{d}{d \lambda} \E_\lambda[\hat{\theta}] \right)^2 = \left(\frac{d}{d \lambda}  e^{n \lambda [  e^{-1/n} - 1]} \right)^2 = e^{- 2 \lambda} \Bigg[1 + \frac{\lambda - 1}{n} + \O \left(\frac{1}{n^2} \right)\Bigg]
+	\end{align}
+	By comparing \eqref{eq:1} to \eqref{eq:2}, we see that the estimator of $\hat{\theta} = e^{-\hat{\lambda}}$ attains the Cramer--Rao lower bound in the limit $n \rightarrow \infty$. We can also find that the difference between the Cramer-Rao lower bound and the estimated variance is 
+	\begin{align}
+		n \left(\Var[\hat{\theta}] - \Var[\hat{\theta}_{opt}]\right) = \frac{\lambda^2}{2 n } e^{-2 \lambda}  \left[1 + \O\left(\frac{1}{n} \right) \right].
+	\end{align}
+	We see that the estimator is asymptotically efficient. 
+\end{document}
