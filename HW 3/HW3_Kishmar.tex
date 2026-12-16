@@ -1,0 +1,966 @@
+\documentclass[a4paper,14pt]{article}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage [utf8x] {inputenc}
+\usepackage [T2A] {fontenc} 
+\usepackage[english]{babel}
+\usepackage{cmap} 
+\usepackage{ gensymb }
+\usepackage[unicode]{hyperref}
+\usepackage{booktabs}
+\usepackage{ textcomp }
+\usepackage{amssymb}	
+\usepackage{physics}
+\usepackage{rotating}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathdots}
+\usepackage{mathtools}
+\usepackage{rotating}
+\usepackage{float}
+\usepackage{cancel}
+\usepackage{amsmath,amsfonts,amsthm,bm}
+\usepackage{blkarray}
+\usepackage{lscape}
+\usepackage{empheq}
+\usepackage{esint}
+
+\usepackage{showlabels}
+
+\DeclareMathOperator{\arccosh}{arccosh}
+\DeclareMathOperator{\arcsinh}{arcsinh}
+\DeclareMathOperator{\arctanh}{arctanh}
+\DeclareMathOperator{\arcsech}{arcsech}
+\DeclareMathOperator{\arccsch}{arccsch}
+\DeclareMathOperator{\arccoth}{arccoth} 
+
+% вы сможете вставлять картинки командой \includegraphics[width=0.7\textwidth]{ИМЯ ФАЙЛА}
+% получается подключать, как минимум, файлы .pdf, .jpg, .png.
+\usepackage{graphicx}
+% Если вы хотите явно указать поля:
+\usepackage[margin=0.8in]{geometry}
+% Или если вы хотите задать поля менее явно (чем больше DIV, тем больше места под текст):
+% \usepackage[DIV=12]{typearea}
+
+\usepackage{fancyhdr}
+
+\newcommand{\bbR}{\mathbb R}%теперь вместо длинной команды \mathbb R (множество вещественных чисел) можно писать короткую запись \bbR. Вместо \bbR вы можете вписать любую строчку букв, которая начинается с '\'.
+	
+\newcommand{\bbN}{\mathbb N}
+\newcommand{\dif}{hrm{d}}
+\newcommand{\os}{\boldsymbol{\hat{s}}}
+\newcommand{\Hs}{\hat{S}}
+\newcommand{\hs}{\hat{s}}
+\newcommand{\res}{\text{res}}
+\newcommand{\II}{I\! I}
+\newcommand{\up}{\uparrow}
+\newcommand{\dsq}[1]{[\![ #1 ]\!]}
+\newcommand{\dr}[1]{(\!( #1 )\!)}
+\newcommand{\df}[1]{\{\!\!\{ #1 \}\!\!\}}
+\newcommand{\dn}{\downarrow}
+\newcommand{\Lag}{\mathcal{L}}
+\newcommand{\Hl}{\hat{L}}
+\newcommand{\sign}{\text{sign}\,}
+\newcommand{\even}{\text{even}}
+\newcommand{\odd}{\text{odd}}
+\renewcommand{\H}{\mathcal{H}}
+\renewcommand{\O}{\mathcal{O}}
+\newtheorem{Def}{Определение}
+\newcommand{\ol}[1]{\overline{#1}}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\A}{\mathcal{A}}
+\renewcommand{\H}{\mathcal{H}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\Ham}{\hat{\mathcal{H}}}
+\newcommand{\hc}{\hat{c}}
+\newcommand{\hpsi}{\hat{\psi}}
+\newcommand{\phase}{\hat{\varphi}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\bfr}{\bf{r}}
+\newcommand{\bfn}{\bf{n}}
+\newcommand{\bfk}{\bf{k}}
+\newcommand{\vac}{\text{vac}}
+\newcommand{\hgamma}{\hat{\gamma}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Cov}{\text{Cov}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\cov}{\mathrm{Cov}}
+
+\usepackage[sep=2pt, offset=1em]{simpler-wick}
+\newcommand\scalemath[2]{\scalebox{#1}{\mbox{\ensuremath{\displaystyle #2}}}}
+\renewcommand{\bf}[1]{\boldsymbol{#1}}
+\newcommand{\average}[1]{\left \langle #1 \right \rangle}
+\pagestyle{fancy}
+\makeatletter % сделать "@" "буквой", а нaе "спецсимволом" - можно использовать "служебные" команды, содержащие @ в названии
+\fancyhead[L]{\footnotesize mk4655}%Это будет написано вверху страницы слева
+\fancyhead[R]{}
+\fancyfoot[L]{\footnotesize \@author}%имя автора будет написано внизу страницы слева
+\fancyfoot[R]{\thepage}%номер страницы —- внизу справа
+\fancyfoot[C]{}%по центру внизу страницы пусто
+
+\renewcommand{\maketitle}{%
+	\noindent{\bfseries\scshape\large\@title\ \mdseries\upshape}\par
+	\noindent {\large\itshape\@author}
+	\vskip 2ex}
+\makeatother
+\def\dd#1#2{\frac{\partial#1}{\partial#2}}
+
+\title{STAT GU4291/GR5291, HW3}
+\author{M.K.} 
+\date{2026}
+
+\numberwithin{equation}{section}
+
+\begin{document}
+\tableofcontents
+\newpage
+
+	\section{Project Contribution - Model and Testing}
+	See the attached \verb|.pdf| file
+	\section{Multinomial}
+	The probability mass function of the multinomial distribution is
+	\begin{align}
+		P(N_1 = n_1, \dots, N_K = n_K) = f(n_1,\dots,n_K,p_1,\dots,p_K) = \frac{n!}{n_1! \dots n_K!} \prod_{k=1}^K p_k^{n_k}, \quad \sum_{k = 1}^K n_k = n.
+	\end{align}
+	From the multinomial theorem and the basic combinatoric properties of multinomial coefficients:
+	\begin{align}
+		\sum_{\substack{n_1,\dots,n_K \\ n_1 + \dots + n_K = n}} \frac{n!}{n_1! \dots n_K!} \prod_{k=1}^K p_k^{n_k} = (p_1 + p_2 + \dots p_K)^n = 1.
+	\end{align}
+	Indeed, the number of terms in the expanded multinomial $(p_1 + \dots + p_K)^n$ is the multinomial coefficient. 
+	
+	\noindent \textbf{2.i} To calculate the expected number of an outcome $m$ of a $K$-sided die, we can straightforwardly calculate the following sum:
+	\begin{align}
+		&\E[N_m] = \sum_{\substack{n_1,\dots,n_K \\ n_1 + \dots + n_K = n}} n_m \frac{n!}{n_1! \dots n_K!} \prod_{k=1}^K p_k^{n_k} = \sum_{\substack{n_1,\dots,n_K \\ n_1 + \dots + n_K = n}} n p_m \frac{(n-1)!}{n_1! \dots (n_m - 1)! \dots n_K!} p_m^{n_m - 1} \prod_{k\neq m} p_k^{n_k}.
+	\end{align}
+	We can redefine $\tilde{n}_m = n_m - 1 \geq 0$. It can be considered non negative as the terms with $n_m = 0$ do not contribute to the sum for the expectation. As a result, we will be left with the same sum as for the multinomial theorem:
+	\begin{align}
+		\E[N_m] = n p_m \sum_{\substack{n_1,\dots,\tilde{n}_m,\dots,n_K\\ n_1+\dots+\tilde{n}_m + \dots + n_K = n - 1}} \frac{(n  -1)!}{n_1! \dots \tilde{n}_m! \dots n_K!} p_1^{n_1} \dots p_m^{\tilde{n}_m} \dots p_K^{n_K} = n p_m (p_1 + \dots + p_K)^{n-1} = \boxed{n p_m}
+	\end{align}
+	Alternatively, we can derive the expectation in the following manner. Consider the following sum:
+	\begin{align}
+		\sum_{\substack{n_1,\dots,n_K \\ n_1 + \dots + n_K = n}} \frac{n!}{n_1! \dots n_K!} \prod_{k=1}^K (x_k p_k)^{n_k} = (x_1 p_1 + x_2 p_2 + \dots x_K p_K)^n.
+	\end{align}
+	Now if we take the derivative over $x_m$ and put all $x_i$, we see that the sum we are left with is exactly the required sum:
+	\begin{align}
+		\frac{\partial }{\partial x_m} \sum_{\substack{n_1,\dots,n_K \\ n_1 + \dots + n_K = n}} \frac{n!}{n_1! \dots n_K!} \prod_{k=1}^K (x_k p_k)^{n_k} \Bigg|_{x_1,\dots, x_K = 1} = \sum_{\substack{n_1,\dots,n_K \\ n_1 + \dots + n_K = n}} \frac{n!}{n_1! \dots n_K!} n_m \prod_{k=1}^K p_k^{n_k} 
+	\end{align}
+	So we can calculate the expectation as 
+	\begin{align}
+		\frac{\partial }{\partial x_m} (x_1 p_1 + x_2 p_2 + \dots x_K p_K)^n \Bigg|_{x_1,\dots,x_K = 1} = n p_m (x_1 p_1 + x_2 p_2 + \dots x_K p_K)^{n-1} \Bigg|_{x_1,\dots,x_K = 1} = \boxed{n p_m}
+	\end{align}
+		
+		\noindent \textbf{2.ii} Let us now calculate expectation $\E[N_m^2]$. By definition, it is given by the following sum:
+		\begin{align}
+			\E[N_m^2] = \sum_{\substack{n_1,\dots,n_K \\ n_1 + \dots + n_K = n}} n^2_m \frac{n!}{n_1! \dots n_K!} \prod_{k=1}^K p_k^{n_k}.
+		\end{align}
+		Let us see how it compares to the second derivative of the following expression:
+	\begin{align}
+		&\frac{\partial^2 }{\partial x_m^2} \sum_{\substack{n_1,\dots,n_K \\ n_1 + \dots + n_K = n}} \frac{n!}{n_1! \dots n_K!} \prod_{k=1}^K (x_k p_k)^{n_k} \Bigg|_{x_1,\dots, x_K = 1} = \\
+		& = \sum_{\substack{n_1,\dots,n_K \\ n_1 + \dots + n_K = n}} \frac{n!}{n_1! \dots n_K!} n_m(n_m - 1) \prod_{k=1}^K p_k^{n_k} = \E[N_m^2] - \E[N_m].
+	\end{align}
+	We now see, that we can calculate the expectation $\E[N_m^2]$ as
+	\begin{align}
+		\E[N_m^2] = \E[N_m] + \frac{\partial^2 }{\partial x_m^2} (x_1 p_1 + x_2 p_2 + \dots x_K p_K)^n \Bigg|_{x_1,\dots,x_K = 1} = n p_m + n(n-1) p_m^2 = n^2 p_m^2 - n p_m^2 + n p_m.
+	\end{align}
+	The variance is now found according to
+	\begin{align}
+		\Var[N_m] = \E[N_m^2] - \E[N_m]^2 = n^2 p_m^2 - n p_m^2 + n p_m - (n p_m)^2 = \boxed{n p_m( 1 - p_m)}
+	\end{align}
+	
+	\noindent \textbf{1.iii} Let us now consider the covariance of the numbers of outcomes $m_1$ and $m_2$. It is important that we specify that $m_1 \neq m_2$. For this purpose we need to find the expectation $\E[N_{m_1} N_{m_2}]$, which is given by the sum
+		\begin{align}
+			\E[N_{m_1} N_{m_2}] = \sum_{\substack{n_1,\dots,n_K \\ n_1 + \dots + n_K = n}} n_{m_1} n_{m_2} \frac{n!}{n_1! \dots n_K!} \prod_{k=1}^K p_k^{n_k}.
+		\end{align}
+		Now consider the following derivative:
+	\begin{align}
+		&\frac{\partial^2}{\partial x_{m_1} \partial x_{m_2} } \sum_{\substack{n_1,\dots,n_K \\ n_1 + \dots + n_K = n}} \frac{n!}{n_1! \dots n_K!} \prod_{k=1}^K (x_k p_k)^{n_k} \Bigg|_{x_1,\dots, x_K = 1} = \\
+		& = \sum_{\substack{n_1,\dots,n_K \\ n_1 + \dots + n_K = n}} \frac{n!}{n_1! \dots n_K!} n_{m_1} n_{m_2} \prod_{k=1}^K p_k^{n_k} = \E[N_{m_1} N_{m_2}] = \\
+		& = \frac{\partial^2}{\partial x_{m_1} \partial x_{m_2} }  (x_1 p_1 + x_2 p_2 + \dots x_K p_K)^n  \Bigg|_{x_1,\dots, x_K = 1} = n(n-1) p_{m_1} p_{m_2}.
+	\end{align}
+	The covariance is, thus, calculated as
+	\begin{align}
+		\Cov[N_{m_1} N_{m_2}] = \E[N_{m_1} N_{m_2}] - \E[N_{m_1}] \E[N_{m_2}] =  n(n-1) p_{m_1} p_{m_2} - (n p_{m_1})(n p_{m_2}) = \boxed{- n p_{m_1} p_{m_2}}
+	\end{align}
+	\section{Goodness of Fit Proof}
+	We consider the random vector $(N_1,\dots,N_K)$, components of which are distributed with the multinomial distribution with parameters $(p_1,p_2,\dots,p_K)$, such that $\sum_{j = 1}^K p_j$.
+	
+	\noindent \textbf{3.i} Consider the following sequence of random variables $\{Y_{k,1}, Y_{k,2}, Y_{k,3},\dots\}$ with
+	\begin{align}
+		Y_{k,n} = \frac{N_k - n p_k}{\sqrt{n p_k}}.
+	\end{align}
+	When $k$ is fixed, the distribution of $N_k$ has the marginal distribution of a multinomial, which is binomial:
+	\begin{align}
+		\text{fixed }k:\quad N_k\sim \text{Bin}(n,p_k), \quad \E[N_k] = n p_k, \quad \Var[N_k] = n p_k(1 - p_k).
+	\end{align}
+	For the binomial distribution we use the De Moivre–Laplace limit theorem:
+	\begin{align}
+		\frac{N_k - n p_k}{\sqrt{n p_k(1 - p_k)}} \xrightarrow{d} N(0,1), \quad n \rightarrow \infty
+	\end{align}
+	Since $\sqrt{1 - p_k}$ is constant, we use Slutsky’s theorem and get
+	\begin{align}
+		Y_{k,n} = \sqrt{1 - p_k} \frac{N_k - n p_k}{\sqrt{n p_k(1 - p_k)}} \xrightarrow{d} \sqrt{1 - p_k} \cdot N(0,1) = N(0, 1 - p_k).
+	\end{align}
+	
+	\noindent \textbf{3.ii} We obviously have $\E[Y_{k,n}] = 0$, so $\Cov[Y_j,Y_k] = \E[Y_j Y_k]$. Expanding the product, we get
+	\begin{align}
+		&\Cov[Y_{j,n},Y_{k,n}] = \frac{1}{n \sqrt{p_j p_k}}\E[(N_j - n p_j)(N_k - n p_k)] =  \frac{1}{n \sqrt{p_j p_k}} \Big\{\E[N_j N_k] - n p_j \E[N_k] - n p_k \E[N_j] + n^2 p_j p_k \Big\} =\\
+		& = \frac{1}{n \sqrt{p_j p_k}} \Big\{n(n-1)p_j p_k - n^2 p_j p_k - n^2 p_k p_j + n^2 p_j p_k \Big\} = - \sqrt{p_j p_k}.
+	\end{align}
+	
+	\noindent \textbf{3.iii} Note that the vector 
+	\begin{align}
+		\bf{p} = (\sqrt{p_1}, \dots, \sqrt{p_K})^T, \quad \bf{p} \cdot \bf{p} = \sum_{j = 1}^K p_j = 1.
+	\end{align}
+	Now the counts can be expressed as $N_k = \sum_{i = 1}^n V_{ik}$, where $V_{ik}$ is the indicator variable. Define the vector
+	\begin{align}
+		\bf{V} = \left( 
+			\begin{array}{ccc}
+				V_{i1} & \dots & V_{iK}
+			\end{array}
+		\right)^T
+	\end{align}
+	Here $V_{ik} = 1$ if $i$-th trial falls into category $k$ and $0$ otherwise. The vectors $\bf{N}$ and $\bf{V}_i$ are obviously connected:
+	\begin{align}
+		\bf{N} = \sum_{i = 1}^n \bf{V}_i.
+	\end{align}
+	The sample mean of the vectors $\bf{V}$ is defined as
+	\begin{align}
+		\ol{V}_n = \frac{1}{n}\sum_{i = 1}^n \bf{V}_i
+	\end{align}
+	and converges to
+	\begin{align}
+		\bf{\mu} = \E[\bf{V}_i] = \left( 
+			\begin{array}{ccc}
+				p_1 & \dots & p_K
+			\end{array}
+		\right)^T
+	\end{align}
+	From the central limit theorem:
+	\begin{align}
+		\sqrt{n}\left(\ol{\bf{V}}_n - \bf{\mu} \right) \xrightarrow{d} N(\bf{0}, \bf{\Sigma}).
+	\end{align}
+	But it is also correct that $sqrt{n}\left(\ol{\bf{V}}_n - \bf{\mu} \right) = \frac{1}{\sqrt{n}}(\bf{N} - n \bf{p})$, therefore
+	\begin{align}
+		\frac{\bf{N} - n \bf{\mu}}{\sqrt{n}} \xrightarrow{d} N(\bf{0}, \bf{\Sigma}).
+	\end{align}
+	To turn the left hand side into the vector of $\bf{Y}$, we need to multiply this vector by the following diagonal matrix:
+	\begin{align}
+		\bf{D} = \text{diag}(\sqrt{p}_1, \sqrt{p}_2,\dots, \sqrt{p_K}).
+	\end{align}
+	We will have
+	\begin{align}
+		\bf{Y}_n \xrightarrow{d} N(\bf{0}, \bf{D}^{-1/2} \bf{\Sigma} \bf{D}^{-1/2}).
+	\end{align}
+	We know the matrix $\bf{D}^{-1/2} \bf{\Sigma} \bf{D}^{-1/2}$, because we computed the covariances of the components $\Cov[Y_j,Y_k]$. It can be represented as
+	\begin{align}
+		\bf{D}^{-1/2} \bf{\Sigma} \bf{D}^{-1/2} = \bf{I} - \bf{p} \bf{p}^T,
+	\end{align}
+	where $\bf{p} \bf{p}^T$ is the outer product of two vectors $\bf{p}$. In other words,
+	\begin{align}
+		\bf{Y}_n \xrightarrow{d} N(\bf{0}, \bf{I} - \bf{p} \bf{p}^T).
+	\end{align}
+	
+	Finally, consider the vector $\bf{Z}$. It has a normal distribution with $\bf{I}$ for covariance matrix. Meaning 
+	\begin{align}
+		\bf{W} = (\bf{I} - \bf{p} \bf{p}^T) \bf{Z} \sim N(\bf{0}, (\bf{I} - \bf{p} \bf{p}^T)I (\bf{I} - \bf{p} \bf{p}^T)) = N(\bf{0}, \bf{I} - \bf{p} \bf{p}^T).
+	\end{align}
+	So it is the same distribution as the one that $\bf{Y}_n$ converges to.
+	
+	\noindent \textbf{3.iv} Let us build the full basis in the $\mathbb{R}^K$: $\bf{e}_1,\bf{e}_2,\dots,\bf{e}_K$. Since $\bf{p}$ has a norm of unity, we choose $\bf{e}_1 = \bf{p}$. Now we define the orthogonal matrix $\bf{Q}$.
+	\begin{align}
+		\bf{Q} = \left(
+			\begin{array}{c}
+				\bf{p}\\
+				\bf{e}_2\\
+				\bf{e}_3\\
+				\vdots\\
+				\bf{e}_K
+			\end{array}
+		\right), \quad \bf{Q} \bf{Q}^T = \bf{I}, \quad \bf{Q} \bf{p} = \bf{e}_1 =  \left(
+			\begin{array}{cccc}
+				1 & 0 & \dots & 0
+			\end{array}
+		\right)^T
+	\end{align}
+	
+	Now consider a new random vector $\bf{U} = \bf{Q} \bf{Z}$. It is distributed with the multivariate normal with the covariance matrix $\bf{Q} \bf{I} \bf{Q}^T = \bf{I}$. This also means that $\bf{Z} = \bf{Q}^T \bf{U}$. This allows us to write down the expression for the vector $\bf{W}$ in the form
+	\begin{align}
+		\bf{W} = \bf{Z} - (\bf{Z}^T \bf{p}) \bf{p} = \bf{Q}^T \bf{U} - (\bf{U}^T \bf{Q} \bf{p}) \bf{p}  = \bf{Q}^T \bf{U} - (\bf{U}^T \bf{e}_1) \bf{p} =  \bf{Q}^T (\bf{U} - U_1 \bf{e}_1).
+	\end{align}
+	Here $U_1$ is the first component of the vector $\bf{U}$. Hence
+	\begin{align}
+		\bf{W}^T \bf{W} = (\bf{U} - U_1 \bf{e}_1)^T \bf{Q} \bf{Q}^T (\bf{U} - U_1 \bf{e}_1) =  (\bf{U} - U_1 \bf{e}_1)^T (\bf{U} - U_1 \bf{e}_1).
+	\end{align}
+	But $\bf{U} - U_1 \bf{e}_1 = (0,U_2,U_3,\dots,U_K)^T$. Therefore,
+	\begin{align}
+		\bf{W}^T \bf{W} = \sum_{i = 2}^K U_i^2.
+	\end{align}
+	Here $U_2,\dots,U_K$ are independent standard normal, so their sum follows the chi-square distribution:
+	\begin{align}
+		\bf{W}^T \bf{W} \sim \chi^2_{K-1}.
+	\end{align}
+	
+	\noindent \textbf{3.v} The only thing left is to notice that 
+	\begin{align}
+		S_n = \sum_{k = 1}^K \frac{(N_k - n p_k)^2}{n p_k} = \sum_{k = 1}^K Y^2_{k,n} = \bf{Y}^T_n \bf{Y}_n.
+	\end{align}
+	We have already proven that $\bf{Y}_N \xrightarrow{d} \bf{W}$. By continuous mapping theorem:
+	\begin{align}
+		S_n = f(\bf{Y}_n) \xrightarrow{d} f(\bf{W}) = \bf{W}^T \bf{W} \sim \chi^2_{K-1}, \quad n \rightarrow \infty.
+	\end{align}
+	\section{Single Factor ANOVA Complete Problem}
+	In this study we have $I = 4$ treatment groups and $J = 20$ data points in each treatment group. The one-way ANOVA model of interest is
+	\begin{align}
+		&Y_{ij} = \mu + \alpha_i + \epsilon_{ij}, \quad \eps_{ij} \sim N(0,\sigma^2), \quad j = 1,\dots, 20, \quad i = 1,2,3,4\\
+		&\mu = \frac{1}{4}\sum_{i = 1}^4 \mu_i, \quad \alpha_i = \mu_i - \mu, \quad \sum_{i = 1}^4 \alpha_i = 0.
+	\end{align}
+	
+	\noindent \textbf{4.i} The estimates of the parameters come from the intuitive formulas:
+	\begin{align}
+		&\hat{\mu} = \ol{y}_{\cdot \cdot} = \frac{1}{IJ} \sum_{i = 1}^I \sum_{j = 1}^{J} y_{ij}.\quad \hat{\alpha}_i = \ol{y}_{i\cdot} - \hat{\mu}
+	&;\\
+		&\boxed{\hat{\mu} = 19.714, \quad \hat{\alpha}_1 = -3.749, \quad \hat{\alpha}_2 = 0.581, \quad \hat{\alpha}_3 = -1.409, \quad \hat{\alpha}_4 = 4.576}
+	\end{align}
+	
+	\noindent \textbf{4.ii} We now consider the linear regression model:
+	\begin{align}
+		Y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \beta_3 x_{i3} + \eps_i, \quad \eps_i\sim  N(0, \sigma^2), \quad i = 1,2,\dots,80
+	\end{align}
+	Here $x_{i1}$, $x_{i2}$, $x_{i3}$ are dummy variables:
+	\begin{align}
+		x_{i1} = \begin{cases}
+			1 & \text{if } F_1\\
+			0 & \text{if not } F_1\\
+		\end{cases}, \quad 
+		x_{i2} = \begin{cases}
+			1 & \text{if } F_2\\
+			0 & \text{if not } F_2\\
+		\end{cases}, \quad 
+		x_{i3} = \begin{cases}
+			1 & \text{if } F_3\\
+			0 & \text{if not } F_3\\
+		\end{cases}
+	\end{align}
+	The design matrix is
+	\begin{align}
+		\bf{X} = \left(
+			\begin{array}{cccc}
+				1 & 0 & 0 & 0\\
+				\vdots & \vdots & \vdots & \vdots\\
+				1 & 0 & 0 & 0\\
+				\hline 
+				1 & 1 & 0 & 0\\
+				\vdots & \vdots & \vdots & \vdots\\
+				1 & 1 & 0 & 0\\
+				\hline
+				1 & 0 & 1 & 0\\
+				\vdots & \vdots & \vdots & \vdots\\
+				1 & 0 & 1 & 0\\
+				\hline 
+				1 & 0 & 0 & 1\\
+				\vdots & \vdots & \vdots & \vdots\\
+				1 & 0 & 0 & 1\\
+			\end{array}
+		\right), \quad \bf{X}^T \bf{X} =  
+		20 \left( 
+			\begin{array}{cccc}
+				4 & 1 & 1 & 1\\
+				1 & 1 & 0 & 0\\
+				1 & 0 & 1 & 0\\
+				1 & 0 & 0 & 1
+			\end{array}
+		\right), \quad (\bf{X}^T \bf{X})^{-1} = \frac{1}{20} \left(
+			\begin{array}{cccc}
+				1 & - 1 & -1 & -1\\
+				-1 & 2 & 1 & 1\\
+				-1 & 1 & 2 & 1\\
+				-1 & 1 & 1 & 2
+			\end{array}
+		\right).
+	\end{align}
+	The regression parameters are estimated as
+	\begin{align}
+		&\left(
+			\begin{array}{c}
+				\beta_0\\
+				\beta_1\\
+				\beta_2\\
+				\beta_3
+			\end{array}
+		\right) = 
+		\frac{1}{20}\left(
+			\begin{array}{cccc|cccc|cccc|cccc}
+				1 & 1 & \dots & 1 & 0 & 0 & \dots & 0 & 0 & 0 & \dots & 0 & 0 & 0 &\dots & 0\\
+				-1 & -1 & \dots & -1 & 1 & 1 & \dots & 1 & 0 & 0 & \dots & 0 & 0 & 0 &\dots & 0\\
+				- 1 & -1 & \dots & -1 & 0 & 0 & \dots & 0 & 1 & 1 & \dots & 1 & 0 & 0 & \dots & 0\\
+				-1 & -1 & \dots & -1 & 0 & 0 & \dots & 0 & 0 & 0 & \dots & 0 & 1 & 1 & \dots & 1
+			\end{array}
+		\right)
+		\left(
+			\begin{array}{c}
+				y_{1,1}\\
+				y_{1,2}\\
+				\dots \\
+				y_{1,J}\\
+				\hline
+				y_{2,1}\\
+				y_{2,2}\\
+				\dots \\
+				y_{2,J}\\
+				\hline
+				y_{3,1}\\
+				y_{3,2}\\
+				\dots \\
+				y_{3,J}\\
+				\hline
+				y_{4,1}\\
+				y_{4,2}\\
+				\dots \\
+				y_{4,J}\\
+			\end{array}
+		\right) = \\
+		& = \left(
+			\begin{array}{c}
+				\ol{y}_{1\cdot}\\
+				\ol{y}_{2\cdot} - \ol{y}_{1\cdot}\\
+				\ol{y}_{3\cdot} - \ol{y}_{1\cdot}\\
+				\ol{y}_{4\cdot} - \ol{y}_{1\cdot}\\
+			\end{array}
+			\right).
+	\end{align}
+	Substituting the numbers:
+	\begin{align}
+		\boxed{\left(
+			\begin{array}{c}
+				\hat{\beta}_0\\
+				\hat{\beta}_1\\
+				\hat{\beta}_2\\
+				\hat{\beta}_3
+			\end{array}
+		\right) =	\left(
+				\begin{array}{c}
+					15.965\\
+					4.33\\
+					2.34\\
+					8.325
+				\end{array}
+			\right)}
+	\end{align}
+	
+	\noindent \textbf{4.iii} The research question can be formulated as the following null and alternative hypothesis:
+	\begin{align}
+		H_0: \beta_1 = \beta_2 = \beta_3 = 0, \quad H_A: \beta_1 \neq 0 \quad \text{or} \quad \beta_2 \neq 0 \quad \text{or} \quad \beta_3 \neq 0.
+	\end{align}
+	To test this hypothesis, we use the general linear test with the statistic
+	\begin{align}
+		F = \frac{SSE_R - SSE_F}{(IJ - 1) - (IJ - I)} \left(\frac{SSE_F}{IJ - I} \right)^{-1}
+	\end{align}
+	The number of degrees of freedom of the reduced model is $80 - 1 = 79$, because we will have one non-zero parameter $\beta_0$. In the second full model we have $80 - 4 = 76$ degrees of freedom. 
+	
+	The sum of square errors in the reduced model are
+	\begin{align}
+		&SSE_R = \sum_{i,j}(y_{i,j} - \hat{\mu})^2 = 2570.875, \quad SSE_F = 1824.523, \quad f_{calc} = 10.363 \sim f_{3, 76}.
+	\end{align}
+	The p-value is 
+	\begin{align}
+		p = 1 - F_{f_{3,76}}(f_{calc})  = 8.6 \cdot 10^{-6}.
+	\end{align}
+	Thus, we reject the null hypothesis with the significance levle $\alpha = 0.05$. This means that the weight weight loss while dieting depends on the activity level. 
+	\begin{table}[htbp]
+\centering
+\caption{One-Way ANOVA table (Problem 4)}
+\label{tab:anova4}
+\begin{tabular}{lccccc}
+\toprule
+Source & Sum of Squares (SS) & Degrees of Freedom (df) & Mean Square (MS) & F-ratio & p-value \\
+\midrule
+Treatment & 746.35 & 3 & 248.78 & 10.36 & $8.6\cdot 10^{-6}$\\
+Error     & 1824.53 & 76 & 24.01 & \\
+\midrule
+Total     & 2570.88 & 79 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+	\noindent \textbf{4.iv} To run the Tukey procedure, we first need to calculate the critical value. The statistical software gives us
+	\begin{align}
+		Q_{0.05, 4, 79} = 3.719, \quad \hat{\sigma}_{\{Y_A - Y_B\}} = \sqrt{\frac{MSE}{20}} = 1.095
+	\end{align}
+	The confidence intervals are
+	\begin{align}
+		&\text{C and F1:} \quad P(-8.397 < \mu_1 - \mu_2 < - 0.263) = 1 - \alpha ;\\
+		&\text{C and F2:} \quad P(-6.406 < \mu_1 - \mu_3 < 1.726) = 1 - \alpha;\\
+		&\text{C and F3:} \quad P(-12.391 < \mu_1 - \mu_4 < -4.258) = 1 - \alpha;\\
+		&\text{F1 and F2:} \quad P(-2.076 < \mu_2 - \mu_3 < 6.056) = 1 - \alpha;\\
+		&\text{F1 and F3:} \quad P(-8.061 < \mu_2 - \mu_4 < 0.0716) = 1 - \alpha;\\
+		&\text{F2 and F3:} \quad P(-10.051 < \mu_3 - \mu_4 < -1.918) = 1 - \alpha.
+	\end{align}
+	Looking at which intervals contain zero, we see that there is no statistical significance with the confidence level 95\% between the pairs of groups $C$ and $F_2$, $F_1$ and $F_2$, $F_1$ and $F_3$. 
+	
+	\noindent \textbf{4.v} We look up the critical value in the tables to find
+	\begin{align}
+		d_{0.05,4,79} = 2.54
+	\end{align}
+	This is also really close to $Q_{0.05, 4, 79}/\sqrt{2}$ as it should be. The critical intervals are
+	\begin{align}
+		&\text{C and F1}: \quad P(-7.205 < \mu_1 - \mu_2 < - 1.454) = 1 - \alpha;\\
+		&\text{C and F2}: \quad P(-5.21 < \mu_1 - \mu_3 < 0.535) = 1 - \alpha;\\
+		&\text{C and F3}: \quad P(-11.2 < \mu_1 - \mu_4 < -5.45) = 1 - \alpha.
+	\end{align}
+	We see that there is no statistical significance between the group $F_2$ and control. The same was found by the Tukey's procedure.
+	
+	\noindent \textbf{4.vi} 
+	We will perform the test using the t-test and the regression formulation. 
+	\begin{align}
+		&1.\quad H_0: \mu_1 - \mu_2 = 0, \quad H_0: \beta_1 = 0, \quad H_A: \beta_1 \neq 0;\\
+		&2.\quad H_0: \mu_1 - \mu_3 = 0, \quad H_0: \beta_2 = 0, \quad H_A: \beta_2 \neq 0;\\
+		&3.\quad H_0: \mu_1 - \mu_4 = 0, \quad H_0: \beta_3 = 0, \quad H_A: \beta_3 \neq 0;\\
+		&4.\quad H_0: \mu_1 - \frac{\mu_2 + \mu_3 + \mu_4}{3} = 0, \quad \beta_1 - \frac{1}{3} \beta_2 - \frac{1}{3} \beta_3 = 0, \quad H_A:\beta_1 - \frac{1}{3} \beta_2 - \frac{1}{3} \beta_3 \neq 0;\\
+		&5.\quad H_0: \mu_2 - \mu_3 = 0, \quad \beta_1 - \beta_2 = 0, \quad H_A:\beta_1 - \beta_2 \neq 0.
+	\end{align}
+	For each test we will now compose the t-statistic following the distribution $t_{76}$. First, \textbf{without} correction
+	\begin{align}
+		&1. \quad c^T=(0,1,0,0), \quad c^T(\bf{X}^T \bf{X})^{-1}c = \frac{1}{10}, \quad t_1 = \frac{\hat{\beta}_1}{\sqrt{MSE/10}} = 2.795, \quad p_1 = 2[1 - F_{t_{76}}(t_1)] = 0.007\\
+		&2. \quad c^T=(0,0,1,0), \quad c^T(\bf{X}^T \bf{X})^{-1}c = \frac{1}{10}, \quad t_2 = \frac{\hat{\beta}_2}{\sqrt{MSE/10}} = 1.51, \quad p_2 = 2[1 - F_{t_{76}}(t_2)] = 0.135;\\
+		&3. \quad c^T=(0,0,0,1), \quad c^T(\bf{X}^T \bf{X})^{-1}c = \frac{1}{10}, \quad t_3 = \frac{\hat{\beta}_3}{\sqrt{MSE/10}} = 5.37, \quad p_3 = 2[1 - F_{t_{76}}(t_3)] = 8 \cdot 10^{-7};\\
+		&4. \quad c^T=\left(0,1,-\frac{1}{3},-\frac{1}{3}\right), \quad c^T(\bf{X}^T \bf{X})^{-1}c = \frac{1}{15}, \quad t_4 = \frac{\beta_1 - \frac{1}{3} \beta_2 - \frac{1}{3} \hat{\beta}_3}{\sqrt{MSE/15}} = 0.613, \quad p_4 = 2[1 - F_{t_{76}}(t_4)] = 0.542;\\
+		&5. \quad c^T=\left(0,1,-1,0\right), \quad c^T(\bf{X}^T \bf{X})^{-1}c = \frac{1}{10}, \quad t_5 = \frac{\hat{\beta}_1 - \hat{\beta}_2}{\sqrt{MSE/10}} = 0.613, \quad p_5 = 2[1 - F_{t_{76}}(t_5)] = 0.2
+	\end{align}
+	Now, for the two-sided test, we use the correction and calculate the critical two-sided value: 
+	\begin{align}
+		\alpha_{\text{adj}} = \frac{0.05}{5} = 0.01, \quad t_{76,0.005} = 2.642.
+	\end{align}
+	We use the calculated standard deviations to find the Bonferroni intervals
+	\begin{align}
+		&1. \quad P(0.236 < \beta_1 < 8.424) = 0.95;\\
+		&2. \quad P(-1.753 < \beta_2 < 6.433) = 0.95;\\
+		&3. \quad P(4.231 < \beta_3 < 12.41) = 0.95;\\
+		&4. \quad P\left(-2.567 < \beta_1 - \frac{1}{3} \beta_2 - \frac{1}{3} \beta_3 < 4.117\right) = 0.95;\\
+		&5. \quad P(-2.10 < \beta_1 - \beta_2 < 6.083) = 0.95.
+	\end{align}
+	From the corrected test we see that there is no statistical significance between the averages of groups $C$ and $F_2$, $F_2$ and $F_3$, $C$ and the average of groups $F_1$, $F_2$, $F_3$.
+	
+	\noindent \textbf{4.vii} 
+	The noncentrality parameter is estimated as
+	\begin{align}
+		\hat{\lambda} = 20 \sum_{i = 1}^4 \frac{(\hat{\alpha}_i)^2}{MSE} = 31.089.
+	\end{align}
+	The power of the test is estimated as
+	\begin{align}
+		&f_{\alpha,3,76} = 0.117, \quad \gamma = 1 - F_{f_{3,76,\hat{\lambda}}}(f_{\alpha,3,76}) = 0.998, \quad \alpha = 0.05
+	\end{align}
+	\section{Single Factor ANOVA Expected Mean Squares}
+	We assume the single factor balanced ANOVA model:
+	\begin{align}
+		&Y_{ij} = \mu + \alpha_i + \eps_{ij}, \quad \epsilon_{ij} \sim N(0,\sigma^2), \quad j = 1,\dots, J, \quad i = 1, \dots, I;\\
+		&\mu = \frac{1}{I} \sum_{i = 1}^I \mu_i, \quad \alpha_i = \mu_i - \mu, \quad \sum_{ i = 1}^I \alpha_i = 0.
+	\end{align}
+	
+	\noindent \textbf{5.i} The expectation of the experiment average outcome is 
+	\begin{align}
+		\E[\ol{Y}_{\cdot \cdot}] = \frac{1}{I J}\sum_{i = 1}^I \sum_{j = 1}^J \E[Y_{ij}] =  \frac{1}{I J}\sum_{i = 1}^I \sum_{j = 1}^J \E[Y_{ij}] = \frac{1}{I J} \sum_{i = 1}^I \sum_{j = 1}^J (\mu + \alpha_i) = \mu + \frac{1}{IJ}\sum_{j = 1}^J  \underbrace{\sum_{i = 1}^I \alpha_i}_{ 0} = \mu.
+	\end{align}
+	
+	\noindent \textbf{5.ii} In a single factor ANOVA, the expectation of MSE is
+	\begin{align}
+		&\E[MSE] = \frac{1}{I(J-1)} \E[SSE] = \frac{1}{I(J - 1)} \sum_{i = 1}^I \sum_{j = 1}^J \E[(Y_{ij} - \ol{Y}_{i\cdot})^2] = \\
+		& =  \frac{1}{I(J-1)} \E[SSE] = \frac{1}{I(J - 1)} \sum_{i = 1}^I \sum_{j = 1}^J \E[Y_{ij}^2 - 2 Y_{ij} \ol{Y}_{i\cdot} + \ol{Y}_{i\cdot}^2].
+	\end{align}
+	Each term in here is
+	\begin{align}
+		&\E[Y_{ij}^2] = (\mu + \alpha_i)^2 + \sigma^2;\\
+		&\E[Y_{ij} \ol{Y}_{i\cdot}] = \frac{1}{J}\sum_{j' = 1}^J  \E[Y_{ij} \ol{Y}_{ij'}] = \frac{1}{J} \E[Y_{ij}^2] + \frac{1}{J} \sum_{j' \neq j} \E[Y_{ij} Y_{i j'}] = \\
+		& = \frac{1}{J}[(\mu + \alpha_i)^2 + \sigma^2] + \frac{J - 1}{J}(\mu + \alpha_i)^2 = (\mu + \alpha_i)^2 + \frac{1}{J}\sigma^2;\\
+		&\E[\ol{Y}^2_{i\cdot}] = \frac{1}{J^2}\sum_{j_1,j_2} \E[Y_{i j_1} Y_{i j_2} ] = \frac{1}{J^2} \sum_{j_1 = j_2}\E[Y_{i j_1} Y_{i j_2} ] + \frac{1}{J^2} \sum_{j_1 \neq j_2} \E[Y_{i j_1} Y_{i j_2} ] = \\
+		& = \frac{1}{J}[(\mu + \alpha_i)^2 + \sigma^2] + \frac{J - 1}{J}(\mu + \alpha_i)^2 = (\mu + \alpha_i)^2 + \frac{1}{J} \sigma^2.
+	\end{align}
+	Collecting everything together, we find
+	\begin{align}
+		&\E[MSE] = \frac{1}{I(J - 1)} \sum_{i = 1}^I \sum_{j = 1}^J \Bigg\{\cancel{(\mu + \alpha_i)^2} + \sigma^2 - \cancel{2(\mu + \alpha_i)^2} - \frac{2}{J}\sigma^2 + \cancel{(\mu + \alpha_i)^2} + \frac{1}{J}\sigma^2 \Bigg\} = \\
+		& =  \frac{1}{I(J - 1)} \sum_{i = 1}^I \sum_{j = 1}^J  \frac{J - 1}{J} \sigma^2 = \sigma^2.
+	\end{align}
+	
+	\noindent \textbf{5.iii} 
+	The expected mean sum of squared deviations of the averages of the treatment groups from the overall average is
+	\begin{align}
+		&\E[MSTr] = \frac{1}{I - 1} \E[SSTr] = \frac{J}{I - 1}\sum_{i = 1}^I \E[(\ol{Y}_{i\cdot} - \ol{Y}_{\cdot \cdot})^2] = \\
+		& =  \frac{1}{I - 1} \E[SSTr] = \frac{J}{I - 1}\sum_{i = 1}^I  \E[\ol{Y}^2_{i\cdot} - 2 \ol{Y}_{i\cdot} \ol{Y}_{\cdot \cdot} + \ol{Y}_{\cdot \cdot}^2].
+	\end{align}
+	The three terms in here are
+	\begin{align}
+		&\E[\ol{Y}^2_{i\cdot}] =  (\mu + \alpha_i)^2 + \frac{1}{J}\sigma^2;\\
+		&\E[\ol{Y}_{i\cdot} \ol{Y}_{\cdot \cdot}] = \frac{1}{I J^2}\sum_{i_1 = 1}^I \sum_{j_1,j_2} \E[(\mu + \alpha_i + \eps_{i j_1})(\mu + \alpha_{i_1} + \eps_{i_1 j_2})] = \\ 
+		& = \frac{1}{I J^2}\sum_{i_1 = 1}^I \sum_{j_1,j_2} [(\mu + \alpha_i)(\mu + \alpha_{i_1}) + \sigma^2 \delta_{i,i_1} \delta_{j_1,j_2}] = \mu(\mu + \alpha_i) + \frac{1}{I J} \sigma^2;\\
+		&\E[\ol{Y}^2_{\cdot \cdot}] = \frac{1}{I^2 J^2} \sum_{i_1,i_2} \sum_{j_1,j_2} \E[Y_{i_1 j_1}Y_{i_2 j_2}] = \frac{1}{I^2 J^2} \sum_{i_1,i_2} \sum_{j_1,j_2} \E[(\mu + \alpha_{i_1} + \eps_{i_1 j_1}) (\mu + \alpha_{i_2} + \eps_{i_2 j_2}) ] = \\
+		& = \frac{1}{I^2 J^2} \sum_{i_1,i_2} \sum_{j_1,j_2} [(\mu + \alpha_{i_1})(\mu + \alpha_{i_2}) + \sigma^2 \delta_{i_1, j_1}  \delta_{i_2, j_2}] = \mu^2 + \frac{1}{I J} \sigma^2.
+	\end{align}
+	Adding everything together:
+	\begin{align}
+		&\E[MSTr] = \frac{J}{I - 1}\sum_{i = 1}^I \Bigg\{(\mu + \alpha_i)^2 + \frac{1}{J}\sigma^2 - 2 \mu(\mu + \alpha_i) - \frac{2}{I J} \sigma^2 + \mu^2 + \frac{1}{I J} \sigma^2\Bigg\} = \\
+		& = \frac{J}{I - 1}\sum_{i = 1}^I  \Bigg\{\alpha_i^2 + \frac{I - 1}{I J}\sigma^2 \Bigg\} = \boxed{\sigma^2 + \frac{J}{I - 1} \sum_{ i =1}^I \alpha_i^2}
+	\end{align}
+	\section{Linear Regression}
+	The multiple regression model is
+	\begin{align}
+		Y_i = \beta_0 + \beta_1 x_{i,1} + \dots + \dots \beta_{p-1} x_{i,p-1} + \eps_i, \quad \eps_i \sim N(0,\sigma^2), \quad i = 1,2,\dots,n
+	\end{align}
+	We consider the design matrix $\hat{\bf{X}}$ be a full column rank. Finally, $\bf{c}$ is a vector from $\mathbb{R}^p$.
+	
+	\noindent \textbf{6.i} Consider the following null and alternative hypothesis on the regression parameters:
+	\begin{align}
+		H_0: \bf{c}^T \bf{\beta} = 0, \quad H_A: \bf{c}^T \bf{\beta} \neq 0.
+	\end{align}
+	We set up the likelihood ratio test by first writing down the likelihood:
+	\begin{align}
+		&\mathcal{L}(\bf{\beta},\sigma^2; \text{data}) = \prod_{i = 1}^n \frac{1}{\sqrt{2\pi \sigma^2}} \exp \Bigg\{- \frac{1}{2 \sigma^2} \left(Y_i - \sum_{k = 0}^{p-1} \beta_k x_{i ,k} \right)^2 \Bigg\} = \\
+		& = (2 \pi \sigma^2)^{-n/2} \exp \Bigg\{- \frac{1}{2 \sigma^2} \sum_{i = 1}^n \left(Y_i - \sum_{k = 0}^{p-1} \beta_k x_{i ,k} \right)^2   \Bigg\}.
+	\end{align}
+	Here we defined $x_{i,0} = 1$ for all $i = 1,2,\dots,n$. To compute the denominator of the likelihood ratio test, we first maximize over the unrestricted domain of $\bf{\beta}$. This can be done by first defining the log-likelihood:
+	\begin{align}
+		l(\bf{\beta},\sigma^2;\text{data}) = -n \ln \left(\sqrt{2 \pi \sigma^2} \right) - \frac{1}{2 \sigma^2} \sum_{i = 1}^n \left(Y_i - \sum_{k = 0}^{p-1} \beta_k x_{i ,k} \right)^2.
+	\end{align}
+	We now calculate the gradients of the log-likelihood over $\beta_j$:
+	\begin{align}
+		&\frac{\partial l}{\partial \beta_j} = - \frac{1}{ \sigma^2} \sum_{i = 1}^n x_{i,j} \left(\sum_{k = 0}^{p-1} \beta_k x_{i ,k} - Y_i  \right).
+	\end{align}
+	In the matrix form, the system of equations for gradients equal to zero is written as
+	\begin{align}
+		\hat{\bf{X}}^T \hat{\bf{X}} \bf{\beta} = \hat{\bf{X}}^T \bf{Y}, \quad \Longrightarrow \quad \hat{\bf{\beta}} = (\hat{\bf{X}}^T \hat{\bf{X}})^{-1} \hat{\bf{X}}^T \bf{Y}.
+	\end{align}	
+	 This is the formula for the coefficients of the multiple linear regression we are well familiar with. Since the design matrix is full rank, we use the regular inverse. Now we need to substitute this solution into the likelihood. To do this, we write down the exponent as
+	 \begin{align}
+	 	 &SSE = \sum_{i = 1}^n \left(Y_i - \sum_{k = 0}^{p-1} \hat{\beta}_k x_{i ,k} \right)^2 = \left(\bf{Y} - \hat{\bf{X}} \hat{\bf{\beta}} \right)^T \left(\bf{Y} - \hat{\bf{X}} \hat{\bf{\beta}} \right) = \\
+	 	 & =\bf{Y}^T \bf{Y} -  \hat{\bf{\beta}}^T \hat{\bf{X}}^T \hat{\bf{Y}}  - \bf{Y}^T \hat{\bf{X}}\hat{\bf{\beta}} - \hat{\bf{\beta}}^T \hat{\bf{X}}^T \bf{Y} + \hat{\bf{\beta}}^T \hat{\bf{X}}^T \hat{\bf{X}} \hat{\bf{\beta}} = \\
+	 	 & = \bf{Y}^T \bf{Y} - \bf{Y}^T \hat{\bf{X}} (\hat{\bf{X}}^T \hat{\bf{X}} )^{-1}  \hat{\bf{X}}^T \hat{\bf{Y}} = \bf{Y}^T\left(\hat{\bf{I}} - \hat{\bf{H}} \right) \bf{Y}.
+	 \end{align}
+	 Now we need to estimate the unknown variance. Calculating the derivative over $\sigma^2$ of the log-likelihood, we find
+	 \begin{align}
+	 	- \frac{n}{2} \frac{1}{\sigma^2} + \frac{1}{2 \sigma^4} SSE = 0, \quad \hat{\sigma}^2 = \frac{1}{n} SSE.
+	 \end{align}
+	 The maximized log-likelihood of the unconstrained model is
+	 \begin{align}
+	 	l(\bf{\beta}, \sigma^2;\text{data}) = - \frac{n}{2}\ln \left(2 \pi \hat{\sigma}^2 \right) - \frac{1}{2 \hat{\sigma}^2} SSR = - \frac{n}{2}\ln \left(2 \pi \hat{\sigma}^2 \right) - \frac{n}{2} = - \frac{n}{2}\ln \left(2 \pi \frac{SSR}{n} \right) - \frac{n}{2}.
+	 \end{align}
+	 Now we would like to maximize the log-likelihood over the restricted domain to find the denominator, or the maximum likelihood under null. On this domain the condition $\bf{c}^T \bf{\beta} = 0$ holds. To this end we introduce the Lagrange multiplier
+	 \begin{align}
+	 	l_0(\bf{\beta}, \hat{\sigma}^2; \text{data}) = -n \ln \left(\sqrt{2 \pi \sigma^2} \right) - \frac{1}{2 \sigma^2} \sum_{i = 1}^n \left(Y_i - \sum_{k = 0}^{p-1} \beta_k x_{i ,k} \right)^2 - \lambda \sum_{k = 0}^{p-1} c_k \beta_k
+	 \end{align}
+	 Calculating the gradients once again:
+	 \begin{align}
+	 	\frac{\partial l_0}{\partial \beta_j} = - \frac{1}{ \sigma^2} \sum_{i = 1}^n x_{i,j} \left(\sum_{k = 0}^{p-1} \beta_k x_{i ,k} - Y_i  \right) - \lambda c_j = 0.
+	 \end{align}
+	 The system of equations for such vector of parameters $\hat{\bf{\beta}}_0$ that this condition is satisfied, can be written in the matrix form:
+	 \begin{align}
+	 	\hat{\bf{X}}^T \hat{\bf{X}} \hat{\bf{\beta}}_0 = \hat{\bf{X}}^T \bf{Y} - \lambda \sigma^2 \bf{c}.
+	 \end{align}
+	 We can express the solution for $\hat{\bf{\beta}}_0$ through the solution for the unconstrained problem $\hat{\bf{\beta}}$:
+	 \begin{align}
+	 	\hat{\bf{\beta}}_0 = (\hat{\bf{X}}^T \hat{\bf{X}})^{-1} \hat{\bf{X}}^T \bf{Y} - \lambda \sigma^2 (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c} = \hat{\bf{\beta}} - \lambda \sigma^2 (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c}.
+	 \end{align}
+	 We can now solve for $\lambda$ by multiplying from the left by $\bf{c}^T$ and using the constraint $\hat{\bf{\beta}}_0$:
+	 \begin{align}
+	 	0 = \bf{c}^T \hat{\bf{\beta}} - \bf{c}^T \lambda \sigma^2 (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c}, \quad \lambda = \frac{\hat{\bf{c}}^T \hat{\bf{\beta}}}{\sigma^2  \bf{c}^T (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c}}
+	 \end{align}
+	 Substituting the expression for $\lambda$ back into the equation for $\hat{\bf{\beta}}_0$:
+	 \begin{align}
+	 	\hat{\bf{\beta}}_0 = \hat{\bf{\beta}} - \frac{\hat{\bf{c}}^T \hat{\bf{\beta}}}{ \bf{c}^T (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c}} (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c}
+	 \end{align}
+	 The maximum log-likelihood under the null-hypothesis is now expressed through the sum of square errors under null $SSE_0$:
+	 \begin{align}
+	 	&SSE_0 = \left(\bf{Y} - \hat{\bf{X}} \hat{\bf{\beta}}_0 \right)^T \left(\bf{Y} - \hat{\bf{X}} \hat{\bf{\beta}}_0 \right) = \\
+	 	& = \left(\bf{Y} - \hat{\bf{X}} \hat{\bf{\beta}} + \lambda \sigma^2 \hat{\bf{X}} (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c} \right)^T \left(\bf{Y} - \hat{\bf{X}} \hat{\bf{\beta}} + \lambda \sigma^2 \hat{\bf{X}} (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c} \right) = \\
+	 	& = \left(\bf{Y} - \hat{\bf{X}} \hat{\bf{\beta}} \right)^T \left(\bf{Y} - \hat{\bf{X}} \hat{\bf{\beta}} \right) + \cancel{\left(\bf{Y} - \hat{\bf{X}} \hat{\bf{\beta}} \right)^T \lambda \sigma^2 \hat{\bf{X}} (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c}} + \\
+	 	& + \cancel{\lambda \sigma^2 \bf{c}^T (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \hat{\bf{X}}^T \left(\bf{Y} - \hat{\bf{X}} \hat{\bf{\beta}} \right)} + \lambda^2 \sigma^4 \bf{c}^T (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \hat{\bf{X}}^T \hat{\bf{X}} (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c} = \\
+	 	& = SSE + \lambda^2 \sigma^4 \bf{c}^T (\hat{\bf{X}}^T \hat{\bf{X}})^{-1} \bf{c} = SSR + \left[\frac{\bf{c}^T \hat{\bf{\beta}}}{  \bf{c}^T (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c}}\right]^2 \bf{c}^T (\hat{\bf{X}}^T \hat{\bf{X}})^{-1} \bf{c} = \\
+	 	& = SSE + \frac{(\bf{c}^T \hat{\bf{\beta}})^2}{ \bf{c}^T (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c}}.
+	 \end{align}
+	 The estimated variance under the Null hypothesis:
+	 \begin{align}
+	 	\hat{\sigma}^2_0 = \frac{1}{n}SSE_0.
+	 \end{align}
+	 To apply Wilk's theorem. So we calculate the logarithm of the max likelihood ratios
+	 \begin{align}
+	 	&\Lambda = - 2 \ln \frac{\max \limits _{\sigma^2,\bf{\beta} : H_0} \mathcal{L} }{\max \limits _{\sigma^2, \bf{\beta}}  \mathcal{L}} = - 2 (l_0 - l ) =  n \ln \left( \frac{SSE_0}{SSE}  \right) \xrightarrow{d} \chi_1^2
+	 \end{align}
+	 We will now transform the expression under the logarithm. We first write
+	 \begin{align}
+	 	 \frac{SSE_0}{SSE}  = 1 + \frac{SSE_0 - SSE}{SSE} = 1 + \frac{1}{SSR} \frac{(\bf{c}^T \hat{\bf{\beta}})^2}{ \bf{c}^T (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c}}
+	 \end{align}
+	The last component is the unbiased estimator of the variance, which is 
+	\begin{align}
+		MSE = \frac{SSE}{n - p},
+	\end{align}
+	 Because the vector of residuals has $n-p$ degrees of freedom. We finally find that
+	 \begin{align}
+	 	\boxed{n \ln \left(1 + \frac{t^2}{n - p}  \right) \xrightarrow{d} \chi_1^2, \quad t = \frac{\bf{c}^T \hat{\bf{\beta}}}{ \sqrt{MSE \bf{c}^T (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c} }}}
+	 \end{align}
+	 Notice that this is very similar to the t-statistic for this exact hypothesis. To derive the exact t-test, we want to bring the expression to the form $t = Z/\sqrt{V/k}$. We can take
+	 \begin{align}
+	 	V = \frac{SSE}{\sigma^2} = (n - p) \frac{MSE}{\sigma^2} \sim \chi^2_{n-p}.
+	 \end{align}
+	 The OLS estimator is also independent from the $SSE$. Under the Null:
+	 \begin{align}
+	 	\Var[\bf{c}^T \hat{\bf{\beta}}] = \sigma^2 \bf{c}^T \left(\hat{\bf{X}}^T \hat{\bf{X}} \right)^{-1} \bf{c}.
+	 \end{align}
+	 Thus we write
+	 \begin{align}
+	 	t = \frac{\bf{c}^T \hat{\bf{\beta}}}{ \sqrt{MSE \bf{c}^T (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c} }} = \frac{\frac{\bf{c}^T \hat{\bf{\beta}}}{\sqrt{\sigma^2 \bf{c}^T \left(\hat{\bf{X}}^T \hat{\bf{X}} \right)^{-1} \bf{c}}}}{ \sqrt{\frac{MSE \bf{c}^T (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c} }{\sigma^2 \bf{c}^T \left(\hat{\bf{X}}^T \hat{\bf{X}} \right)^{-1} \bf{c}}}} = \frac{Z}{\sqrt{MSE/\sigma^2}} = \frac{Z}{\sqrt{\frac{SSE/\sigma^2}{n-p}}} \sim t_{n-p}.
+	 \end{align}
+	 We have shown that under the Null hypothesis, the statistic follows the t-distribution with $n-p$ degrees of freedom. 
+	 
+	 \noindent \textbf{6.ii} 
+	 We have found the distribution of the statistic under Null. Under the alternative hypothesis, however, the following statistic follows standard normal distribution:
+	 \begin{align}
+	 	H_A: \frac{\bf{c}^T \hat{\beta} - \psi'}{\sqrt{\sigma^2  \bf{c}^T \left(\hat{\bf{X}}^T \hat{\bf{X}} \right)^{-1} \bf{c}}} \sim N(0, 1).
+	 \end{align}
+	 Let us transform the initial statistic under $H_A$ and derive its distribution:
+	 \begin{align}
+	 	&H_A: \frac{\bf{c}^T \hat{\beta}}{\sqrt{MSE  \bf{c}^T \left(\hat{\bf{X}}^T \hat{\bf{X}} \right)^{-1} \bf{c}}} = \frac{\bf{c}^T \hat{\beta} - \psi' + \psi'}{\sqrt{MSE  \bf{c}^T \left(\hat{\bf{X}}^T \hat{\bf{X}} \right)^{-1} \bf{c}}} = \frac{\frac{\bf{c}^T \hat{\bf{\beta}} - \psi'}{\sqrt{\sigma^2 \bf{c}^T \left(\hat{\bf{X}}^T \hat{\bf{X}} \right)^{-1} \bf{c}}} + \frac{\psi'}{\sqrt{\sigma^2 \bf{c}^T \left(\hat{\bf{X}}^T \hat{\bf{X}} \right)^{-1} \bf{c}}}}{ \sqrt{\frac{MSE \bf{c}^T (\hat{\bf{X}}^T \hat{\bf{X}})^{-1}  \bf{c} }{\sigma^2 \bf{c}^T \left(\hat{\bf{X}}^T \hat{\bf{X}} \right)^{-1} \bf{c}}}} = \\
+	 	& = \frac{Z  + \delta}{\sqrt{\frac{SSE/\sigma^2}{n-p}}} \sim t_{n-p,\delta}
+	 \end{align}
+	 Here the noncentrality parameter $\delta$ is defined as
+	 \begin{align}
+	 	 \delta = \frac{\psi'}{\sqrt{\sigma^2 \bf{c}^T \left(\hat{\bf{X}}^T \hat{\bf{X}} \right)^{-1} \bf{c}}}
+	 \end{align}
+	 We can now express the power $\gamma(\delta)$ of the test through the probability of the Type II error. In the one-sided t-test, this probability is
+	 \begin{align}
+	 	1 - \gamma(\delta) = P(H_0 \text{ is not rejected}|H_A \text{ holds}) = \int \limits_{-\infty}^{t_{1-\alpha,n-p}} dx f_{t_{n-p,\delta}}(x) = F_{t_{n-p,\delta}}(t_{1-\alpha,n-p}).
+	 \end{align}
+	 Here $t_{1-\alpha,n-p}$ is the $1-\alpha$ quantile of the central t-distribution defined as
+	 \begin{align}
+	 	 \int \limits_{-\infty}^{t_{1-\alpha,n-p}} dx f_{t_{n-p}}(x) = 1 - \alpha.
+	 \end{align}
+	 We find the following expression for the test power:
+	 \begin{align}
+	 	\boxed{\gamma(\delta) = 1 - F_{t_{n-p,\delta}}(t_{1-\alpha,n-p}), \quad \delta = \frac{\psi'}{\sqrt{\sigma^2 \bf{c}^T \left(\hat{\bf{X}}^T \hat{\bf{X}} \right)^{-1} \bf{c}}}}
+	 \end{align}
+	 \section{Block Design}
+	 We assume the model 
+	 \begin{align}
+	 	&Y_{ij} = \mu + \alpha_i + \beta_j + \eps_{ij}, \quad \eps_{ij} \sim N(0,\sigma^2), \quad j = 1, \dots, J, \quad i = 1, \dots, I;\\
+	 	&\sum_{i = 1}^I \alpha_i = 0, \quad \sum_{j = 1}^J \beta_j = 0.
+	 \end{align}
+	 
+	 \noindent \textbf{7.i} 
+	 Let's define the sums of squares first:
+	 \begin{align}
+	 	& SSB = I \sum_{j = 1}^J (\ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot})^2;\\
+	 	& SSTr = J \sum_{i = 1}^I (\ol{Y}_{i \cdot} - \ol{Y}_{\cdot \cdot})^2;\\
+	 	&SSE = \sum_{i=1}^I \sum_{j = 1}^J [Y_{i,j} - (\ol{Y}_{i \cdot} + \ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot})]^2;\\
+	 	&SST = \sum_{i= 1}^I \sum_{j = 1}^J(Y_{i,j} - \ol{Y}_{\cdot \cdot})^2
+	 \end{align}
+	 The derivation follows
+	 \begin{align}
+	 	&SST = \sum_{i= 1}^I \sum_{j = 1}^J\Big\{Y_{i,j} - (\ol{Y}_{i \cdot} + \ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot}) + (\ol{Y}_{i \cdot} + \ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot}) - \ol{Y}_{\cdot \cdot}\Big\}^2 = \\
+	 	& = \sum_{i= 1}^I \sum_{j = 1}^J\Big\{[Y_{i,j} - (\ol{Y}_{i \cdot} + \ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot})] + (\ol{Y}_{i \cdot}  - \ol{Y}_{\cdot \cdot}) + (\ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot})\Big\}^2 = \\
+	 	& = \underbrace{\sum_{i= 1}^I \sum_{j = 1}^J [Y_{i,j} - (\ol{Y}_{i \cdot} + \ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot})]^2}_{SSE} +  \underbrace{\sum_{i= 1}^I \sum_{j = 1}^J (\ol{Y}_{i \cdot}  - \ol{Y}_{\cdot \cdot})^2}_{SSTr} + \underbrace{\sum_{i= 1}^I \sum_{j = 1}^J (\ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot})^2}_{SSB} + \\
+	 	& + \underbrace{2 \sum_{i= 1}^I \sum_{j = 1}^J [Y_{i,j} - (\ol{Y}_{i \cdot} + \ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot})] (\ol{Y}_{i \cdot}  - \ol{Y}_{\cdot \cdot})}_{\Sigma_1} + \underbrace{2 \sum_{i= 1}^I \sum_{j = 1}^J(\ol{Y}_{i\cdot} - \ol{Y}_{\cdot \cdot})(\ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot})}_{\Sigma_2} +\\
+	 	& +  \underbrace{2 \sum_{i= 1}^I \sum_{j = 1}^J [Y_{i,j} - (\ol{Y}_{i \cdot} + \ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot})](\ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot})}_{\Sigma_3}
+	 \end{align}
+	 The first cross-term:
+	 \begin{align}
+	 	&\Sigma_1 = 2 \sum_{i= 1}^I \sum_{j = 1}^J [Y_{i,j} - (\ol{Y}_{i \cdot} + \ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot})] (\ol{Y}_{i \cdot}  - \ol{Y}_{\cdot \cdot}) = 2 \sum_{i = 1}^I (\ol{Y}_{i \cdot}  - \ol{Y}_{\cdot \cdot})  \sum_{j = 1}^J [Y_{i,j} - (\ol{Y}_{i \cdot} + \ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot})] = \\
+	 	& = 2 \sum_{i = 1}^I (\ol{Y}_{i \cdot}  - \ol{Y}_{\cdot \cdot})[J \ol{Y}_{i \cdot } - (J\ol{Y}_{i \cdot} + J \ol{Y}_{\cdot \cdot} - J \ol{Y}_{\cdot \cdot})] = 0.
+	 \end{align}
+	 The second cross-term:
+	 \begin{align}
+	 	&\Sigma_2 = 2 \sum_{i= 1}^I \sum_{j = 1}^J(\ol{Y}_{i\cdot} - \ol{Y}_{\cdot \cdot})(\ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot}) = 2 \sum_{i= 1}^I (\ol{Y}_{i\cdot} - \ol{Y}_{\cdot \cdot}) \sum_{j = 1}^J (\ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot}) = \\
+	 	& = 2(I \ol{Y}_{\cdot \cdot} - I \ol{Y}_{\cdot \cdot})(J \ol{Y}_{\cdot \cdot} - J \ol{Y}_{\cdot \cdot}) = 0.
+	 \end{align}
+	 The third cross-term:
+	 \begin{align}
+	 	&\Sigma_3 = 2 \sum_{i= 1}^I \sum_{j = 1}^J [Y_{i,j} - (\ol{Y}_{i \cdot} + \ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot})](\ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot}) = 2  \sum_{j = 1}^J (\ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot}) \sum_{i= 1}^I [Y_{i,j} - (\ol{Y}_{i \cdot} + \ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot})] = \\
+	 	& = 2  \sum_{j = 1}^J (\ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot}) [I \ol{Y}_{\cdot,j} - (I \ol{Y}_{\cdot \cdot} + I \ol{Y}_{\cdot j} - I \ol{Y}_{\cdot \cdot})] = 0. 
+	 \end{align}
+	 Thus, we arrive to the desired result:
+	 \begin{align}
+	 	\boxed{SST = SSE + SSTr + SSB}
+	 \end{align}
+	 
+	 \noindent \textbf{7.ii} The expectation of the mean square deviation between the blocks:
+	 \begin{align}
+	 	\E[MSB] = \frac{1}{J - 1} \E[SSB] = \frac{I}{J - 1}\sum_{j = 1}^J \E[(\ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot})^2] = \frac{I}{J - 1}\sum_{j = 1}^J \E[\ol{Y}_{\cdot j}^2 - 2\ol{Y}_{\cdot j}\ol{Y}_{\cdot \cdot} + \ol{Y}_{\cdot \cdot}^2]
+	 \end{align}
+	 The expectations of the terms in here:
+	 \begin{align}
+	 	&\E[\ol{Y}^2_{\cdot j}] = \frac{1}{I^2}\sum_{i_1,i_2} \E[Y_{i_1 j} Y_{i_2 j}] = \frac{1}{I^2} \sum_{i_1,i_2} [(\mu + \alpha_{i_1} + \beta_j)(\mu + \alpha_{i_2} + \beta_j) + \sigma^2 \delta_{i_1,i_2}] = \\
+	 	& = (\mu + \beta_j)^2 + \frac{\sigma^2}{I};\\
+	 	&\E[\ol{Y}_{\cdot j} \ol{Y}_{\cdot \cdot}] = \frac{1}{I^2 J}\sum_{i_1,i_2} \sum_{j_1} \E[Y_{i_1 j} Y_{i_2 j_1}] = \frac{1}{I^2 J}\sum_{i_1,i_2} \sum_{j_1}[(\mu + \alpha_{i_1} + \beta_j)(\mu + \alpha_{i_2} + \beta_{j_1}) + \sigma^2 \delta_{i_1,i_2}\delta_{j,j_1}] = \\
+	 	& = \mu(\mu + \beta_j) + \frac{\sigma^2}{IJ};\\
+	 	&\E[\ol{Y}^2_{\cdot \cdot}] = \frac{1}{I^2 J^2} \sum_{i_1,i_2} \sum_{j_1,j_2} \E[Y_{i_1,j_1} Y_{i_2,j_2}] = \frac{1}{I^2 J^2} \sum_{i_1,i_2} \sum_{j_1,j_2}  [(\mu + \alpha_{i_1} + \beta_{j_1})(\mu + \alpha_{i_2} + \beta_{j_2}) + \sigma^2 \delta_{i_1,i_2}\delta_{j_1,j_2}] = \\
+	 	& = \mu^2 + \frac{\sigma^2}{IJ}.
+	 \end{align}
+	 Adding these together:
+	 \begin{align}
+	 	&\E[MSB] = \frac{I}{J - 1} \sum_{j = 1}^J\Bigg\{(\mu + \beta_j)^2 + \frac{\sigma^2}{I} - 2 \mu(\mu + \beta_j) - 2 \frac{\sigma^2}{IJ} + \mu^2 + \frac{\sigma^2}{IJ}\Bigg\} = \sigma^2 + \frac{I}{J - 1} \sum_{j = 1}^J \beta_i^2.
+	 \end{align}
+	 
+	 \noindent \textbf{7.iii} Let us start by estimating the parameters $\mu$, $\alpha_i$, and $\beta_j$:
+	 \begin{align}
+	 	&\hat{\mu} = \ol{y}_{\cdot \cdot}, \quad \hat{\alpha}_i = \ol{Y}_{i\cdot} - \ol{Y}_{\cdot \cdot}, \quad \hat{\beta}_{j} = \ol{Y}_{\cdot j} - \ol{Y}_{\cdot \cdot};\\
+	 	& \hat{\mu} = 102.43, \quad \hat{\alpha}_1 = 0.52, \quad \hat{\alpha}_2 = 2.22, \quad \hat{\alpha}_3 = -2.69, \quad \hat{\alpha}_4 = - 0.05;\\
+	 	&\hat{\beta}_1 = - 1.45, \quad \hat{\beta}_2 = 3.64, \quad \hat{\beta}_3 = -2.19.
+	\end{align}	  
+	The sums of squares are
+	\begin{align}
+		&SSB = KI \sum_{j = 1}^J \hat{\beta}_j ^2 = 161.68, \quad MSB = \frac{SSB}{J - 1} = 80.84;\\
+		&SSTr = KJ \sum_{i = 1}^I \hat{\alpha}_i^2 = 74.84, \quad MSTr = \frac{SSTr}{I - 1} = 24.95;\\
+		&SST = \sum_{k = 1}^K \sum_{i = 1}^I \sum_{j = 1}^J (y_{ijk} - \hat{\mu})^2 = 309.77;\\
+		&SSE =  SST - SSTr - SSB = 73.23, \quad MSE = \frac{SSE}{IJK - I - J + 1} = 4.07.
+	\end{align}
+	
+	We are interested in the following research question and hypothesis:
+	\begin{align}
+		H_0:\alpha_1 = \alpha_2 = \alpha_3, \quad H_A:\alpha_1 \neq 0,\quad \text{or} \quad \alpha_2 \neq 0,\quad \text{or} \quad \alpha_3 \neq 0. 
+	\end{align}
+	The proper statistic for the f-test is
+	\begin{align}
+		f_{calc} = \frac{MSTr}{MSE} \sim f_{I-1,IJK-I-J+1}, \quad f_{calc} = 6.13
+	\end{align}
+	The p-value is
+	\begin{align}
+		p = 1 - F_{f_{3,18}}\left(f_{calc} \right) = 0.0046
+	\end{align}
+	Thus, we reject the Null hypothesis with the level of confidence 95\% and conclude that after controlling for a nuisance variable, there is a statistically significant drug effect. See Table~\ref{tab:prob7}.
+	
+	We do not test for the significance of the nuisance parameter, but calculate the f-statistic anyway just in case.
+	\begin{table}[!t]
+\caption{ANOVA table for block design (Problem 7)}
+\label{tab:prob7}
+\begin{tabular}{lcccccc}
+\toprule
+Source & Sum of Squares (SS) & Degrees of Freedom (df) & Mean Square (MS) & F-ratio & p-value \\
+\midrule
+Treatment   & 74.84  & 3  & 24.95  & 6.13  & 0.0046 \\
+Block       & 161.68 & 2  & 80.84  & 19.87     &  $2.8 \cdot 10^{-5}$      \\
+Error       & 73.25  & 18 & 4.07   &       &        \\
+\midrule
+Total       & 309.77 & 23 &         &       &        \\
+\bottomrule
+\end{tabular}
+\end{table}
+	
+	\section{Design Matrix, Least Squares Equation and Estimability}
+	
+	\noindent \textbf{8.i} Consider the two-factor model
+	\begin{align}
+		Y_{ijk} = \mu + \alpha_i + \beta_j + \eps_{ijk}, \quad \eps_{ij} \sim N(0,\sigma^2), \quad j = 1,2,3,\quad i = 1,2,3,4, \quad k = 1,2
+	\end{align}
+	
+	We will write the matrix $\bf{X}^T \bf{X}$ here. See the \verb|.ipynb| file for the full design matrix
+	\begin{align}
+		\bf{X}^T \bf{X} = \left(
+\begin{array}{cccccccc}
+ 24 & 6 & 6 & 6 & 6 & 8 & 8 & 8 \\
+ 6 & 6 & 0 & 0 & 0 & 2 & 2 & 2 \\
+ 6 & 0 & 6 & 0 & 0 & 2 & 2 & 2 \\
+ 6 & 0 & 0 & 6 & 0 & 2 & 2 & 2 \\
+ 6 & 0 & 0 & 0 & 6 & 2 & 2 & 2 \\
+ 8 & 2 & 2 & 2 & 2 & 8 & 0 & 0 \\
+ 8 & 2 & 2 & 2 & 2 & 0 & 8 & 0 \\
+ 8 & 2 & 2 & 2 & 2 & 0 & 0 & 8 \\
+\end{array}
+\right).
+	\end{align}
+	This matrix is singular. Using Moore-Penrose inverse, we write down the least squares parameter estimation:
+	\begin{align}
+		\hat{\bf{\beta}}_{RD} = \left(
+			\begin{array}{cccccccc}
+				64.69 & 16.69 & 18.39 & 13.48 & 16.13 & 20.11 & 25.21 & 19.37
+			\end{array}
+		\right)^T
+	\end{align}
+	These estimates do not match my intuition, but they don't have to, because the solution is not unique.
+	
+	\noindent \textbf{8.ii} 
+	To achieve the full-rank design matrix, we can express $\alpha_4$ and $\beta_3$ as
+	\begin{align}
+		\alpha_4 = - \alpha_1 - \alpha_2 - \alpha_3, \quad \beta_3 = - \beta_1 - \beta_2.
+	\end{align}
+	The matrix $\bf{X}^T \bf{X}$ is now full rank and we can calculate
+	\begin{align}
+		\hat{\bf{\beta}}_{FR} = \left(
+			\begin{array}{cccccc}
+				102.43 & 0.52 & 2.22 & -2.7 & -1.45 & 3.65
+			\end{array}
+		\right)^T
+	\end{align}	 
+	This results matches my expectation very well, because the first component is $\hat{\mu}$, all of the components are corresponding sample estimates of the parameters. 
+	
+	\noindent \textbf{8.iii} The rank deficient contrasts and their full rank counterparts are
+	\begin{align}
+		& \bf{c}_1^T = \left(
+			\begin{array}{cccccccc}
+				0 & 1 & -1 & 0 & 0 & 0 & 0 & 0
+			\end{array}
+		\right), \quad (\bf{c}_1^*)^T = \left(
+			\begin{array}{cccccc}
+				0 & 1 & -1 & 0 & 0 & 0 
+			\end{array}
+		\right); \\
+		& \bf{c}_2^T = \left(
+			\begin{array}{cccccccc}
+				0 & 1 & -1/3 & -1/3 & -1/3 & 0 & 0 & 0
+			\end{array}
+		\right), \quad (\bf{c}_2^*)^T = \left(
+			\begin{array}{cccccc}
+				0 & 4/3 & 0 & 0 & 0 & 0 
+			\end{array}
+		\right); \\
+		&\bf{c}_3^T = \left(
+			\begin{array}{cccccccc}
+				0 & 1 & 1 & 0 & 0 & -1 & -1 & 0
+			\end{array}
+		\right), \quad (\bf{c}_3^*)^T = \left(
+			\begin{array}{cccccc}
+				0 & 1 & 1 & 0  & -1 & -1 
+			\end{array}
+		\right). 
+	\end{align}	
+	
+	The estimated contrasts are
+	\begin{align}
+		&\bf{c}_1^T \hat{\bf{\beta}}_{RD} = (\bf{c}_1^*)^T \hat{\bf{\beta}}_{FR} = -1.7;\\
+		&\bf{c}_2^T \hat{\bf{\beta}}_{RD} = (\bf{c}_2^*)^T \hat{\bf{\beta}}_{FR} = 0.69;\\
+		&\bf{c}_3^T \hat{\bf{\beta}}_{RD} = - 10.23, \quad (\bf{c}_3^*)^T \hat{\bf{\beta}}_{FR} = 0.55
+	\end{align}
+	The first two contrasts are estimable, while the last one is not. It is understandable, because in general $\hat{\alpha}_i$ and $\hat{\beta}_j$ have different units of measurement.
+	
+	\section{Non-parametric}
+	
+	\noindent \textbf{9.i}
+	The Null hypothesis:
+	\begin{align}
+		H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4.
+	\end{align}
+	 The Kruskal-Wallis test is implemented \textbf{manually} in the \verb|.ipynb| file. Instead of calculating the statistic with untied ranks and then multiplying by correction, we average the ranks of tied values. This allows us to use the formula
+	\begin{align}
+		H = (N - 1) \frac{\sum_{i = 1}^g n_i (\ol{r}_{i\cdot} - \ol{r}_{\cdot \cdot})^2}{\sum_{i = 1}^g \sum_{j = 1}^{n_i}(r_{ij} - \ol{r}_{\cdot \cdot})^2}.
+	\end{align}
+	In our case
+	\begin{align}
+		N = 40, \quad g = 4, \quad n_i = 10, \quad \ol{r}_{1\cdot} = 15.5, \quad \ol{r}_{2\cdot} = 14.35, \quad \ol{r}_{3\cdot} = 26.65, \quad \ol{r}_{4\cdot} = 25.5, \quad \ol{r}_{\cdot \cdot} = 20.5
+	\end{align}
+	This gives us the following statistic and p-value:
+	\begin{align}
+		H = 9.28, \quad p = 1 - F_{\chi^2_3}(H) = 0.026
+	\end{align}
+	The Null hypothesis is thus rejected with the significance level $\alpha = 0.05$. Here it means a statistically significant difference between groups.
+	
+	\noindent \textbf{9.ii} We start by calculating the observed f-statistic of the ANOVA test:
+	\begin{align}
+		f_{obs} = \frac{MSTr}{MSE} = 3.517
+	\end{align}
+	After this we generate $N_{perm} = 10000$ permutations and calculate $f_i$ for each of them. The $p$-value is calculated as
+	\begin{align}
+		\frac{N_{f_i > f_{obs}}}{N_{perm}} = 0.025
+	\end{align}
+	This way we are estimating how unlikely it is to see get the f-statistic at least as big as ours. The Null hypothesis is thus rejected with the significance level $\alpha = 0.05$. Here it means a statistically significant difference between groups.
+	
+	See the \verb|.ipynb| file for the implementation details.
+\end{document}
