@@ -1,0 +1,536 @@
+\documentclass[a4paper,14pt]{article}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage [utf8x] {inputenc}
+\usepackage [T2A] {fontenc} 
+\usepackage[english]{babel}
+\usepackage{cmap} 
+\usepackage{ gensymb }
+\usepackage[unicode]{hyperref}
+\usepackage{ textcomp }
+\usepackage{amssymb}	
+\usepackage{physics}
+\usepackage{rotating}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathdots}
+\usepackage{mathtools}
+\usepackage{rotating}
+\usepackage{float}
+\usepackage{cancel}
+\usepackage{amsmath,amsfonts,amsthm,bm}
+\usepackage{blkarray}
+\usepackage{lscape}
+\usepackage{empheq}
+\usepackage{esint}
+
+\usepackage{showlabels}
+
+\DeclareMathOperator{\arccosh}{arccosh}
+\DeclareMathOperator{\arcsinh}{arcsinh}
+\DeclareMathOperator{\arctanh}{arctanh}
+\DeclareMathOperator{\arcsech}{arcsech}
+\DeclareMathOperator{\arccsch}{arccsch}
+\DeclareMathOperator{\arccoth}{arccoth} 
+
+% вы сможете вставлять картинки командой \includegraphics[width=0.7\textwidth]{ИМЯ ФАЙЛА}
+% получается подключать, как минимум, файлы .pdf, .jpg, .png.
+\usepackage{graphicx}
+% Если вы хотите явно указать поля:
+\usepackage[margin=0.8in]{geometry}
+% Или если вы хотите задать поля менее явно (чем больше DIV, тем больше места под текст):
+% \usepackage[DIV=12]{typearea}
+
+\usepackage{fancyhdr}
+
+\newcommand{\bbR}{\mathbb R}%теперь вместо длинной команды \mathbb R (множество вещественных чисел) можно писать короткую запись \bbR. Вместо \bbR вы можете вписать любую строчку букв, которая начинается с '\'.
+	
+\newcommand{\bbN}{\mathbb N}
+\newcommand{\dif}{hrm{d}}
+\newcommand{\os}{\boldsymbol{\hat{s}}}
+\newcommand{\Hs}{\hat{S}}
+\newcommand{\hs}{\hat{s}}
+\newcommand{\res}{\text{res}}
+\newcommand{\II}{I\! I}
+\newcommand{\up}{\uparrow}
+\newcommand{\dsq}[1]{[\![ #1 ]\!]}
+\newcommand{\dr}[1]{(\!( #1 )\!)}
+\newcommand{\df}[1]{\{\!\!\{ #1 \}\!\!\}}
+\newcommand{\dn}{\downarrow}
+\newcommand{\Lag}{\mathcal{L}}
+\newcommand{\Hl}{\hat{L}}
+\newcommand{\sign}{\text{sign}\,}
+\newcommand{\even}{\text{even}}
+\newcommand{\odd}{\text{odd}}
+\renewcommand{\H}{\mathcal{H}}
+\renewcommand{\O}{\mathcal{O}}
+\newtheorem{Def}{Определение}
+\newcommand{\ol}[1]{\overline{#1}}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\A}{\mathcal{A}}
+\renewcommand{\H}{\mathcal{H}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\Ham}{\hat{\mathcal{H}}}
+\newcommand{\hc}{\hat{c}}
+\newcommand{\hpsi}{\hat{\psi}}
+\newcommand{\phase}{\hat{\varphi}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\V}{\mathcal{V}}
+\renewcommand{\L}{\mathcal{L}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\bfr}{\bf{r}}
+\newcommand{\bfn}{\bf{n}}
+\newcommand{\bfk}{\bf{k}}
+\newcommand{\vac}{\text{vac}}
+\newcommand{\hgamma}{\hat{\gamma}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Cov}{\hat{\bf{\Sigma}}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\cov}{\mathrm{Cov}}
+\newcommand{\binomial}[2]{\left(\begin{array}{c}
+	#1\\
+	#2
+\end{array} \right)}
+
+\usepackage[sep=2pt, offset=1em]{simpler-wick}
+\newcommand\scalemath[2]{\scalebox{#1}{\mbox{\ensuremath{\displaystyle #2}}}}
+\renewcommand{\bf}[1]{\boldsymbol{#1}}
+\newcommand{\average}[1]{\left \langle #1 \right \rangle}
+\pagestyle{fancy}
+\makeatletter % сделать "@" "буквой", а нaе "спецсимволом" - можно использовать "служебные" команды, содержащие @ в названии
+\fancyhead[L]{\footnotesize M.K.}%Это будет написано вверху страницы слева
+\fancyhead[R]{}
+\fancyfoot[L]{\footnotesize \@author}%имя автора будет написано внизу страницы слева
+\fancyfoot[R]{\thepage}%номер страницы —- внизу справа
+\fancyfoot[C]{}%по центру внизу страницы пусто
+
+\renewcommand{\maketitle}{%
+	\noindent{\bfseries\scshape\large\@title\ \mdseries\upshape}\par
+	\noindent {\large\itshape\@author}
+	\vskip 2ex}
+\makeatother
+\def\dd#1#2{\frac{\partial#1}{\partial#2}}
+
+\title{STAT GU4291/GR5291, HW2}
+\author{mk4655} 
+\date{2026}
+
+\begin{document}
+	\section*{Problem 1}
+	See separately attached file
+		
+	\section*{Problem 2}
+		
+		\noindent 2.i The total number of permutations for a certain rank is
+		\begin{align}
+			\binomial{m + n}{m} = \binomial{4}{2} = 6,
+		\end{align}		 
+		because we fix the ranks of $m$ elements from the set $\{X\}$. Calculating the partition of the numbers $3,4,5,6,7$, we find the PMF:
+		\begin{align}
+			P(T_1 = 1) = P(T_1 = 2) = P(T_3 = 4) = P(T_1 = 7) = \frac{1}{6}, \quad P(T_1 = 5) = \frac{1}{3}.
+		\end{align}
+		The expectation:
+		\begin{align}
+			\E[T_1] = \frac{3}{6} + \frac{4}{6} + \frac{5}{3} + \frac{6}{6} + \frac{7}{6} = 5.
+		\end{align}
+		The variance:
+		\begin{align}
+			\Var[T_1] = \E[T_1^2] - \E[T_1]^2 =  \sum_{k = 3}^7 k^2 P(T_1 = k) - 25 = \frac{80}{3} - 25 = \frac{5}{3}.
+		\end{align}
+		
+		\noindent 2.ii The sum of ranks takes the values from $6$ to $18$. The total number of permutations is
+		\begin{align}
+			\binomial{7}{3} = 35.
+		\end{align}
+		 Calculating the number of partitions, using a Python program, we find the PMF:
+		 \begin{align}
+		 	&P(T_1 = 6) = P(T_1 = 7) = P(T_1 = 17) = P(T_1 = 18) = \frac{1}{35};\\
+		 	&P(T_1 = 8) = P(T_1 = 16) = \frac{2}{35};\\
+		 	&P(T_1 = 9) = P(T_1 = 15) = \frac{3}{35};\\
+		 	&P(T_1 = 10) = P(T_1 = 11) = P(T_1 = 13) = P(T_1 = 14) = \frac{4}{35};\\
+		 	&P(T_1 = 12) = \frac{5}{35}.
+		 \end{align}
+		 The expectation is 
+		 \begin{align}
+		 	\E[T_1] = \sum_{k = 6}^{18} k P(T_1 = k) = 12.
+		 \end{align}
+		 The variance is 
+		 \begin{align}
+			\Var[T_1] = \E[T_1^2] - \E[T_1]^2 =  \sum_{k = 6}^{18} k^2 P(T_1 = k) - 144 = 152 - 144 = 8.
+		\end{align}
+		 
+		\noindent 2.iii Under null-hypothesis $\mu_1 = \mu_2$. The expectation of the sum of ranks is found from the linearity of the expectation:
+		\begin{align}
+			\E[T_1] = \sum_{X_i \in \{X\}} \E[R_i] = m \E[R_i].
+		\end{align}
+		From combinatorics, we see that the probability of each configuration with a fixed rank $R_i$ is equal to $1/(m + n)$, since we need to divide the number of such configurations $(m + n - 1)!$ by the total number of possible configurations $(m + n)!$. Calculating:
+		\begin{align}
+			\E[T_1] = \frac{m}{m + n} \sum_{k = 1}^{m + n} k = \boxed{\frac{m(m + n  +1)}{2}}
+		\end{align}
+		For the variance we need the expectation of the square:
+		\begin{align}
+			\E[T_1^2] = \sum_{X_i, X_j \in \{X\}} \E[R_i R_j] = m \E[R_i^2] + m(m-1) \E[R_i R_j | R_i \neq R_j].
+		\end{align}
+		The probability of each configuration with two fixed distinct ranks is $1/[(m + n)(m + n - 1)]$. Thus, we write
+		\begin{align}
+			&\E[T_1^2] = \frac{m}{m+n}\sum_{ k =1}^{m + n } k^2 + \frac{m(m-1)}{(m + n )(m + n -1)} \sum_{k_1 \neq k_2 = 1}^{m + n} k_1 k_2 = \\
+			& =  \frac{m}{m+n}\sum_{ k =1}^{m + n } k^2 + \frac{m(m-1)}{(m + n )(m + n -1)} \Bigg\{\sum_{k_1, k_2 = 1}^{m + n} k_1 k_2 - \sum_{k = 1}^{m + n} k^2 \Bigg\} = \\
+			& = \frac{m}{m + n} \frac{(m + n )(m + n + 1)(2m + 2n + 1)}{6} + \\
+			& + \frac{m(m-1)}{(m + n )(m + n -1)}\Bigg\{\frac{(m+n)^2(m + n +1)^2}{4} -  \frac{(m + n )(m + n + 1)(2m + 2n + 1)}{6}  \Bigg\} = \\
+			& = \frac{m(m+n+1)(3 m^2 + 3 mn + 3m + n)}{12}.
+		\end{align}
+		The variance is found as
+		\begin{align}
+			&\Var[T_1] = \E[T_1^2] - \E[T_1]^2 = \frac{m(m+n+1)(3 m^2 + 3 mn + 3m + n)}{12} - \frac{m^2(m + n + 1)^2}{4} = \\
+			& = \frac{m(m+ n + 1)}{4} \frac{3 m^2 + 3 mn + 3 m + n - 3 m^2 - 3 mn - 3 m}{3}  = \boxed{\frac{mn(m + n +1)}{12}}
+		\end{align}
+		
+		\noindent 2.iv See the \verb|my_wilcoxon| function, where Wilcoxon rank-sum test is implemented. It results in
+		\begin{align}
+			T_1 = 83 = \frac{m(m+1)}{2} + U, \quad T_2 = 242 + mn + \frac{n(n+1)}{2} - U.
+		\end{align}
+		\noindent 2.v We simulate the Wilcoxon test $10^4$ times using two samples with the same sizes, but distributed according to $\text{Exp}(1)$. Based on this simulation, we can construct the histogram and empirical CDF of the Wilcoxon test results:
+		\begin{center}
+			\includegraphics[width = 0.45\textwidth]{Wilcoxon_hist.pdf} \quad 	\includegraphics[width = 0.45\textwidth]{Wilcoxon_cdf.pdf}
+		\end{center}
+		Finally, we use the empirical CDF to implement the function \verb|wilcoxon_pvalue_left|. For our problem, this gives the following p-value:
+		\begin{align}
+			p_{CDF} = 0.0040.
+		\end{align}
+		
+		\noindent 2.vi Alternatively, use CLT to approximate the distribution with a normal one. We calculate the $z_{calc}$ as
+		\begin{align}
+			z_{calc} = \frac{T_1 - \frac{m(m+n+1)}{2}}{\sqrt{\frac{mn(m+n+1)}{12}}}= - 2.607.
+		\end{align}
+		This results in the $p$-value of
+		\begin{align}
+			p_{calc} = 0.0046
+		\end{align}
+		We see that both results are noticeably close to each other, and are small enough to reject the Null hypothesis, which leads to the conclusion $\mu_1 < \mu_2$.
+		\section*{Problem 3}
+		\noindent 1.i We first build the box plots for both samples:
+		\begin{center}
+			\includegraphics[width = 0.7\textwidth]{BoxPlots.pdf}
+		\end{center}
+		We see that there are no outliers in both groups. In both groups the boxes contain almost exactly the half of data points, which is a sign of normality. The data may look a little skewed, but not significantly enough to cause concern. Furthermore, the Jarque--Bera test (which is based on skewness and kurtosis) yields p-values of $0.75$ and $0.77$. 
+		
+		\begin{center}
+			\includegraphics[width = 1\textwidth]{QQPlots.pdf}
+		\end{center}
+		
+		The QQ-plot for Group 1 has a break point in a middle. The QQ-plot for Group 2 does not show any specific patterns of non-normality (see the \verb|.ipynb| file for construction)
+		
+		
+		\noindent 2.ii We calculate the f-statistic under the null-hypothesis:
+		\begin{align}
+			f_{calc} = \frac{s_X^2}{s_Y^2} = \frac{0.52}{0.39} = 1.35 
+		\end{align}
+		The critical region of rejection of the null hypothesis for $f_{calc}$ is
+		\begin{align}
+			\Big(0, f_{\alpha/2,m-1, n-1} \Big) \cup \Big(f_{1 - \alpha/2, m-1,n-1}, + \infty\Big)
+		\end{align}
+		In our particular case with $\alpha = 0.1$, we need
+		\begin{align}
+			f_{0.05,9,14} = 0.33, \quad f_{0.95,9,14} = 2.65.
+		\end{align}
+		We see that the $f_{calc}$ lies outside of the critical region.
+		
+		Furthermore, the associated p-value is found from the CDF of the f-distribution as
+		\begin{align}
+			p = 2 \min \Big\{F_{f_{m-1,n-1}}(f_{calc}), 1 - F_{f_{m-1,n-1}}(f_{calc}) \Big\} = 0.66
+		\end{align}
+		Since $p > \alpha$, we fail to reject the null hypothesis within the confidence level and consider $\sigma^2_X = \sigma^2_Y$. 
+		
+		\noindent 3.iii Based on the analysis performed in the part 2.ii, we do a pooled two-sample t-test. The unbiased estimator of $\ol{X} - \ol{Y}$:
+		\begin{align}
+			&\hat{\sigma}^2_{\ol{X} - \ol{Y}} =  \frac{\hat{\sigma}_X^2}{m} + \frac{\hat{\sigma}_Y^2}{n} = s_p^2 \left(\frac{1}{m} + \frac{1}{n} \right) = \frac{(m - 1)s_X^2 + (n-1)s_Y^2}{m + n -2} \left(\frac{1}{m} + \frac{1}{n} \right) = 0.073;\\
+			&\hat{\sigma}_{\ol{X} - \ol{Y}} = 0.27
+		\end{align}
+		The t-statistic under the null hypothesis is
+		\begin{align}
+			t_{calc} = \frac{\ol{X} - \ol{Y}}{\hat{\sigma}_{\ol{X} - \ol{Y}}} = -3.13
+		\end{align}
+		We write down the two-sided confidence interval as
+	\begin{align}
+		P\Big(\ol{X} - \ol{Y} - t_{\alpha/2,m + n - 2} \hat{\sigma}_{\ol{X} - \ol{Y}} < \mu_X - \mu_Y \leq \ol{X} - \ol{Y} + t_{\alpha/2,m + n - 2} \hat{\sigma}_{\ol{X} - \ol{Y}} \Big)	 = 1 - \alpha.
+	\end{align}		 
+	In our case
+	\begin{align}
+		t_{0.025, 23} = 2.07,
+	\end{align}
+	so the confidence interval looks like 
+	\begin{align}
+		P(-1.41 < \mu_X - \mu_Y \leq -0.28) = 0.95
+	\end{align}
+	Note that this interval does not contain zero, which gives us grounds to reject the Null hypothesis. Alternatively, calculating a two-sided p-value:
+	\begin{align}
+		p = 2 \min \Big\{F_{t_{23}}(t_{calc}), 1 - F_{t_{23}}(t_{calc}) \Big\} = 4.7 \cdot 10^{-3}
+	\end{align}
+	Considering that $p < \alpha$, we reject the null hypothesis and conclude that $\mu_X - \mu_Y \neq 0$.
+	
+	\noindent 4.iv-v The permutation test and two-sample bootstrap were implemented in the \verb|.ipynb| file through functions \verb|two_sample_bootstrap| and \verb|permutation_test|. Due to the randomized nature of the tests, the tests were performed 1000 times with 1000 samples generated through bootstrap or permutations for respective methods.
+	\begin{center}
+		\includegraphics[width = 0.7\textwidth]{perm_boot_hist.pdf}
+	\end{center}
+	We see that both tests resulted in values consistently below threshold $\alpha$, with the averages of
+	\begin{align}
+		p_{\text{boot}} = 6 \cdot 10^{-3}, \quad p_{\text{perm}} = 5 \cdot 10^{-3}.
+	\end{align}
+	So both tests reject the null hypothesis and lead to the conclusion that $\mu_X - \mu_Y \neq 0$.
+		\section*{Problem 4}
+		\noindent 4.i Under the Null and alternative hypotheses are
+		\begin{align}
+			H_0: \mu_1 - \mu_2 = \Delta_0, \quad H_A: \mu_1 - \mu_2 = \Delta' > \Delta_0
+		\end{align}
+		So, under the Null hypothesis, the following statistic follows the central t-distribution:
+		\begin{align}
+			H_0: \frac{\ol{X} - \ol{Y} - \Delta_0}{s_p \sqrt{\frac{1}{m} + \frac{1}{n}}} \sim t_{m + n - 2} \label{eq:H0t}
+		\end{align}
+		Here $s_p$ is the pooled unbiased variance estimator under the assumption that  both distributions have the same variance:
+		\begin{align}
+			s_p^2 = \frac{(m - 1)s_X^2 + (n-1)s_Y^2}{m + n -2}.
+		\end{align}
+		Under the alternative hypothesis, the real mean of the distribution is some $\Delta'  > \Delta_0$. Hence, if $\sigma$ is the true standard deviation of both samples, the following expression has the standard normal distribution:
+		\begin{align}
+			H_A: \frac{\ol{X} - \ol{Y} - \Delta'}{\sigma \sqrt{\frac{1}{m} + \frac{1}{n}}} \sim N(0,1). \label{eq:ZA}
+		\end{align}
+		Let us transform the initial expression for \eqref{eq:H0t} to find it's distribution under $H_A$:
+		\begin{align}
+			H_A: \frac{\ol{X} - \ol{Y} - \Delta_0}{s_p \sqrt{\frac{1}{m} + \frac{1}{n}}} = \frac{(\ol{X} - \ol{Y} - \Delta') + (\Delta' - \Delta_0)}{s_p \sqrt{\frac{1}{m} + \frac{1}{n}}}  =  \frac{\frac{\ol{X} - \ol{Y} - \Delta'}{\sigma \sqrt{\frac{1}{m} + \frac{1}{n}}} + \frac{\Delta' - \Delta_0}{\sigma \sqrt{\frac{1}{m} + \frac{1}{n}}}}{\frac{s_p \sqrt{\frac{1}{m} + \frac{1}{n}}}{\sigma \sqrt{\frac{1}{m} + \frac{1}{n}}}}
+		\end{align}
+		The first term in the numerator is exactly the $Z$-statistic under the alternative hypothesis we calculated before [see \eqref{eq:ZA}]. The second term is just a number, which is our noncentrality parameter:
+		\begin{align}
+			\delta = \frac{\Delta' - \Delta_0}{\sigma \sqrt{\frac{1}{m} + \frac{1}{n}}}.
+		\end{align}
+		Let us now study the denominator. From probability theory it follows that 
+		\begin{align}
+			(m-1) \frac{s_X^2}{\sigma^2} + (n-1) \frac{s_Y^2}{\sigma^2} \sim \chi_{m + n - 2}
+		\end{align}
+		Expressing it in terms of $s_p$, we find
+		\begin{align}
+			(m + n - 2)\frac{s_p^2}{\sigma^2} \sim \chi_{m + n - 2}.
+		\end{align}
+		So the denominator has the form $\sqrt{V/df}$, where $V \sim \chi_{df}$. This means that if the alternative hypothesis holds, the statistic \eqref{eq:H0t} under $H_A$ follows the noncentral t-distribution:
+		\begin{align}
+			H_A: \frac{\ol{X} - \ol{Y} - \Delta_0}{s_p \sqrt{\frac{1}{m} + \frac{1}{n}}}  \sim t_{m+n-2,\delta}
+		\end{align}
+		Now we can express the power of the test through the probability of the Type II error. In a one-sided pooled t-test with a confidence level $\alpha$, this probability is expressed through the following integral:
+		\begin{align}
+			&\beta(\delta) = P(H_0 \text{ is not rejected}|H_A \text{ holds}) = \int \limits_{-\infty}^{t_{1-\alpha,m+n-2}} dx\, f_{t_{m+n-2,\delta}}(x) = F_{t_{m+n-2,\delta}}(t_{1-\alpha,m+n-2}).
+		\end{align}
+		Here $t_{1-\alpha,m+n-2}$ stands for the upper $\alpha$-critical value of the t-distribution, while the index $t_{m+n-2,\delta}$ denotes that the PDF or CDF is the one of the non-central t-distribution. So the final expression for the test power is
+		\begin{align}
+			1 - \beta(\delta) = 1 - F_{t_{m+n-2,\delta}}(t_{1-\alpha,m+n-2}).
+		\end{align}
+		\noindent 4.ii Now assume we conduct a pilot study to find the effect size. In the case $m = n$ it is related to the noncentrality parameter as
+		\begin{align}
+			d = \frac{\ol{X} - \ol{Y}}{s_p} \approx \delta \sqrt{\frac{2}{n}},
+		\end{align}
+		if $\Delta_0 = 0$. It is important to distinguish that among these two parameters, $d$ is size-independent. So the algorithm is to calculate the effect size $d$ from the pilot study results, and then calculate the noncentrality as $\delta \approx d \sqrt{n/2}$. We build the power curves as a function of $n$ using
+		\begin{align}
+			1 - \beta(n) = 1 - F_{2n-2, d \sqrt{n/2}}(t_{1-\alpha},2n-2).
+		\end{align}		
+		Notice how the power depends on the sample size both through the noncentrality parameter and the degrees of freedom. When this is done, we obtain the following power curves (see the function \verb|test_power| in the code for implementation details). 
+	\begin{center}
+		\includegraphics[width = 0.7\textwidth]{Power.pdf}
+	\end{center}
+	These result makes sense. First of all, $d$ can be thought of as the size of the effect we want to capture in the alternative hypothesis $H_A$. The bigger the effect, the bigger the probability that we will capture it and reject $H_0$. Additionally, the bigger the $\alpha$, the easier it is in general to reject the Null-hypothesis. So we decrease the probability of the Type II error by tolerating higher probability of Type I error. 
+		\section*{Problem 5}
+		\noindent 5.i The likelihood is
+		\begin{align}
+			&\L(\mu_1, \mu_2, \sigma^2) = \prod_{i = 1}^m \frac{e^{-\frac{(X_i - \mu_1)^2}{2 \sigma^2}}}{\sqrt{2 \pi \sigma^2}} \prod_{j = 1}^n \frac{e^{-\frac{(Y_j - \mu_2)^2}{2 \sigma^2}}}{\sqrt{2 \pi \sigma^2}} = \\
+			& =[2 \pi \sigma^2]^{-\frac{m+n}{2}} \exp \Bigg\{- \frac{1}{2 \sigma^2} \sum_{i = 1}^m (X_i - \mu_1)^2 - \frac{1}{2 \sigma^2} \sum_{j = 1}^n (Y_j - \mu_2)^2 \Bigg\}
+		\end{align}
+		The log-likelihood is
+		\begin{align}
+			l(\mu_1, \mu_2, \sigma^2) = \ln \L(\mu_1, \mu_2, \sigma^2) = - \frac{m + n}{2} \ln \left(2 \pi \sigma^2 \right) - \frac{1}{2 \sigma^2} \sum_{i = 1}^m (X_i - \mu_1)^2 - \frac{1}{2 \sigma^2} \sum_{j = 1}^n (Y_j - \mu_2)^2.
+		\end{align}
+		
+		\noindent 5.ii The derivative over $\mu_1$:
+		\begin{align}
+			\frac{\partial l}{\partial \mu_1} = - \frac{1}{\sigma^2}\sum_{i = 1}^{m}(\mu_1 - X_i) = - \frac{1}{\sigma^2}\Bigg(m \mu_1 - \sum_{i = 1}^m X_i \Bigg).
+		\end{align}
+		Requiring this derivative to be equal to zero, we find for $\mu_1$ (and  for $\mu_2$ in a similar fashion)
+		\begin{align}
+			\hat{\mu}_1 = \ol{X}, \quad \hat{\mu}_2 = \ol{Y}.
+		\end{align}
+		Now we find the derivative of the log-likelihood with respect to $\sigma^2$ and substituting the estimators for means:
+		\begin{align}
+			\frac{\partial l}{\partial \sigma^2} = - \frac{m + n}{2 \sigma^2} + \frac{1}{2\sigma^4}\Bigg\{ \sum_{i = 1}^m (X_i - \hat{\mu}_1)^2 + \sum_{j = 1}^n (Y_j - \hat{\mu}_2)^2\Bigg\}.
+		\end{align}
+		Setting this gradient to be equal to zero, we find
+		\begin{align}
+			&\hat{\sigma}^2 = \frac{1}{m + n}\Bigg\{ \sum_{i = 1}^m (X_i - \hat{\mu}_1)^2 + \sum_{j = 1}^n (Y_j - \hat{\mu}_2)^2\Bigg\}.
+		\end{align}
+		
+		\noindent 5.iii Likelihood ratio test statistic, in general, has the following form:
+		\begin{align}
+			\lambda = \frac{\max \limits_{\theta \in \Theta_0} \L(\theta)}{\max \limits_{\theta \in \Theta} \L(\theta)}.
+		\end{align}
+		In our case, the null hypothesis corresponds to $\mu_1 = \mu_2$, so the space of parameters $\Theta_0$ is defined as
+		\begin{align}
+			\Theta_0 = \{(\mu_1, \mu_2, \sigma^2): \mu_1 = \mu_2 \}.
+		\end{align}
+		The denominator of this expression was effectively found when we calculated the MLE estimators of the parameters. Now, for the numerator, assuming $\mu_1 = \mu_2 = \mu$:
+		\begin{align}
+			l(\mu,\mu,\sigma^2)  = - \frac{m + n}{2} \ln \left(2 \pi \sigma^2 \right) - \frac{1}{2 \sigma^2} \sum_{i = 1}^m (X_i - \mu)^2 - \frac{1}{2 \sigma^2} \sum_{j = 1}^n (Y_j - \mu)^2.
+		\end{align}
+		Differentiating with respect to $\mu$:
+		\begin{align}
+			\frac{\partial l(\mu,\mu,\sigma^2)}{\partial \mu} = - \frac{1}{\sigma^2}\Bigg\{ \sum_{i = 1}^m(\mu - X_i) + \sum_{j = 1}^n (\mu  - Y_j) \Bigg\} = - \frac{1}{\sigma^2}\Bigg\{(m + n)\mu - \sum_{i = 1}^m X_i - \sum_{j = 1}^n Y_j \Bigg\},
+		\end{align}
+		so we find
+		\begin{align}
+			\hat{\mu}_0 \equiv \text{argmax} _{\mu} l(\mu,\mu,\sigma^2) = \frac{1}{(m + n)}\Bigg\{\sum_{i = 1}^m X_i + \sum_{j = 1}^n Y_j \Bigg\} = \frac{m \ol{X} + n \ol{Y}}{m + n}.
+		\end{align}
+		Now, differentiating with respect to $\sigma^2$:
+		\begin{align}
+			\frac{\partial l(\hat{\mu}_0,\hat{\mu}_0,\sigma^2)}{\partial \sigma^2} = - \frac{m + n}{2 \sigma^2} + \frac{1}{2 \sigma^4}\Bigg\{\sum_{i = 1}^m (X_i - \hat{\mu}_0)^2 + \sum_{j = 1}^n (Y_j - \hat{\mu}_0)^2 \Bigg\}
+		\end{align}
+		Setting this derivative to zero, we find the standard deviation, for which the maximum likelihood on the parameter space $\Theta_0$ is achieved:
+		\begin{align}
+			&\hat{\sigma}^2_0 = \frac{1}{m + n} \Bigg\{\sum_{i = 1}^m (X_i - \hat{\mu}_0)^2 + \sum_{j = 1}^n (Y_j - \hat{\mu}_0)^2 \Bigg\} = \\
+			& = \frac{1}{m + n} \Bigg\{ \sum_{ i =1}^m X_i^2 - 2 m \ol{X} \hat{\mu}_0  + m \hat{\mu}_0^2 + \sum_{j = 1}^n Y_j^2 - 2 n \ol{Y} \hat{\mu}_0 + n \hat{\mu}_0^2 \Bigg\} = \\
+			& = \frac{1}{m + n} \Bigg\{\sum_{ i =1}^m X_i^2 + \sum_{ i =1}^m Y_i^2 + (m + n) \hat{\mu}_0^2 - 2 \hat{\mu}_0 (m \ol{X} + n \ol{Y})  \Bigg\} = \\
+			& =  \frac{1}{m + n} \Bigg\{\sum_{ i =1}^m X_i^2 + \sum_{ i =1}^m Y_i^2\Bigg\} - \hat{\mu}_0^2.
+		\end{align}
+		
+		\noindent 5.iv The likelihood ratio is
+		\begin{align}
+			\lambda = \left[\frac{\hat{\sigma}^2}{\hat{\sigma}^2_0} \right]^{\frac{m + n}{2}}.
+		\end{align}
+		We now do some algebra:
+		\begin{align}
+			&\hat{\sigma}^2 = \frac{1}{m + n}\Bigg\{ \sum_{i = 1}^m (X_i - \hat{\mu}_1)^2 + \sum_{j = 1}^n (Y_j - \hat{\mu}_2)^2\Bigg\} = \frac{1}{m + n}\Bigg\{ \sum_{i = 1}^m (X_i - \ol{X})^2 + \sum_{j = 1}^n (Y_j - \ol{Y})^2\Bigg\} = \\
+			& = \frac{1}{m + n}\Bigg\{ \sum_{i = 1}^m X_i^2 + \sum_{j = 1}^n Y_j^2 - m \ol{X}^2 - n \ol{Y}^2 \Bigg\}
+		\end{align}
+		Consider the difference
+		\begin{align}
+			\hat{\sigma}_0^2 - \hat{\sigma}^2 = \frac{m \ol{X}^2 + n \ol{Y}^2}{m + n} - \frac{(m \ol{X} + n \ol{Y})^2}{(m + n )^2} =  \frac{m n}{(m + n)^2}(\ol{X} - \ol{Y})^2.
+		\end{align}
+		The estimate of the variance of $\ol{X} - \ol{Y}$ is found as
+		\begin{align}
+			\hat{\sigma}^2_{\ol{X} - \ol{Y}} = \hat{\sigma}^2_{\ol{X}} + \hat{\sigma}^2_{\ol{Y}} = \frac{\hat{\sigma}_X^2}{m} + \frac{\hat{\sigma}_Y^2}{n}.
+		\end{align}
+		The unbiased estimator of the variances is given by a pooled sample variance estimator $\hat{\sigma}_X^2 = \hat{\sigma}_Y^2 = s_p^2$, where
+		\begin{align}
+			s_p^2 = \frac{(m - 1)s_X^2 + (n-1)s_Y^2}{m + n -2}.
+		\end{align}
+		So the proper value of the t-statistic is
+		\begin{align}
+			t = \frac{\ol{X} - \ol{Y}}{s_p \sqrt{\frac{1}{m} + \frac{1}{n}}}.
+		\end{align}
+		The difference $\hat{\sigma}_0^2$ is expressed through the t-statistic as
+		\begin{align}
+			\frac{\hat{\sigma}^2}{\hat{\sigma}^2_0} = \frac{\hat{\sigma}^2}{\hat{\sigma}^2 + \dfrac{m n}{(m + n)^2}(\ol{X} - \ol{Y})^2} = \frac{1}{1 + \frac{t^2}{m + n - 2}}
+		\end{align}
+		The likelihood function is expressed through the t-statistic as
+	\begin{align}
+		\lambda = \Bigg[1 + \frac{t^2}{m + n - 2} \Bigg]^{-\frac{m + n}{2}}.
+	\end{align}		
+	\section*{Problem 6} 
+	\noindent 6.i The logical formulations of the null and alternative hypotheses in the context of the problem are
+	\begin{align}
+		H_0:\mu_D = 0, \quad H_A:\mu_D < 0, \quad \mu_D \equiv \mu_{X - Y}.
+	\end{align}
+	If we assume that both observations in the pairs are normally distributed, their differences are also normally distributed. The variance is 
+	\begin{align}
+		\sigma^2_{\ol{X} - \ol{Y}} = \sigma^2_{\ol{X}} - 2 \rho \sigma_{\ol{X}} \sigma_{\ol{Y}} + \sigma^2_{\ol{Y}} = \frac{\sigma^2_{X}}{n} - 2 \rho \frac{\sigma_{X} \sigma_{Y}}{n} + \frac{\sigma^2_{Y}}{n}
+	\end{align}
+	The unbiased estimator of this variance is
+	\begin{align}
+		s^2_{\ol{X} - \ol{Y}} = \frac{s^2_X - 2 r s_X s_Y + s_Y^2}{n}.
+	\end{align}
+	Evaluation of this estimator yields
+	\begin{align}
+		s_{\ol{X} - \ol{Y}} = 2.6 \text{ [ft]}, \quad s_{X - Y} =  6.3 \text{ [ft]}.
+	\end{align}
+	Under the null hypothesis, the test statistic is
+	\begin{align}
+		t_{calc} = \frac{\ol{X} - \ol{Y}}{s_{\ol{X} - \ol{Y}}} = -\frac{16.5}{2.6}= - 6.44
+	\end{align}
+	The critical region is
+	\begin{align}
+		t_{calc} \leq t_{\alpha,n-1}, \quad \ol{D} \leq t_{\alpha, n - 1} s_{\ol{D}} =  t_{\alpha, n-1} 2.6 \text{ [ft]}
+	\end{align}
+	We can also calculate the p-value of the obtained t-statistic through the CDF of the t-distribution with $n-1$ degrees of freedom:
+	\begin{align}
+		p = \int \limits_{-\infty}^{t_{calc}} dx \, f_{t_{n-1}}(x) = F_{t_{n-1}}(t_{calc}) = 6.7 \cdot 10^{-4},
+	\end{align}	 
+	which is sufficiently low to reject the null-hypothesis for $\alpha = 0.05$. 
+	
+	\noindent 6.ii In terms of the Wilcoxon signed-rank procedure, our test is trivial, as all differences in the set $\{D\} = \{X - Y\}$ are negative. So for our data 
+	\begin{align}
+		T_+ = 0, \quad T_- = n(n+1)/2 = 21.
+	\end{align}
+	To start with, seeing that $n = 6$ is a little low for the convergence to a normal distribution, we can look at the table of critical values. We see that the critical value of $\min(|T_-|, |T_+|) = 0$ is critical value for the type I error rate $\alpha = 0.05$. So with the confidence level of 95\% we can reject the null hypothesis. 
+	
+	Let us try to use the normal distribution. The z-score is
+	\begin{align}
+		z_{calc} = \frac{T_+ - \frac{n(n+1)}{4}}{\sqrt{\frac{n(n+1)(2n+1)}{24}}} = -2.2
+	\end{align}
+	One-sided p-value for the alternative hypothesis $\mu_D < 0$ is given by
+	\begin{align}
+		p = \int \limits_{-\infty}^{z_{calc}} \frac{dx}{\sqrt{2\pi}} e^{- \frac{x^2}{2}} = F_{\N(0,1)}(z_{calc}) = 0.014
+	\end{align}	
+	As a result, we reject the null hypothesis and accept the alternative hypothesis $H_A:\mu_D < 0$.
+	\section*{Problem 7}
+	\noindent 7.i We consider the following statistic 
+	\begin{align}
+		W = \frac{(\hat{p}_1 - \hat{p}_2)^2}{\left(\frac{1}{m} + \frac{1}{n} \right)\Big(\hat{p}(1 - \hat{p}) \Big)}.
+	\end{align}
+	If we want to show that this distribution approaches $\chi_1^2$ under the Null hypothesis, we need to show that $\sqrt{W}$ approaches standard normal distribution. From the central limit theorem:
+	\begin{align}
+		\frac{\hat{p}_1}{\sqrt{\frac{p_1(1- p_1)}{m}}} \xrightarrow{m \rightarrow \infty} N(p_1, 1), \quad  \frac{\hat{p}_2}{\sqrt{\frac{p_2(1- p_2)}{n}}} \xrightarrow{n \rightarrow \infty} N(p_2, 1).
+	\end{align}
+	Their difference also asymptotically approaches normal distribution in the limit of large $m$ and $n$:
+	
+	\begin{align}
+		&\frac{\hat{p}_1}{\sqrt{\frac{p_1(1- p_1)}{m}}} - \frac{\hat{p}_2}{\sqrt{\frac{p_2(1- p_2)}{n}}} \xrightarrow{m,n \rightarrow \infty}  N(p_1 - p_2, 2).
+	\end{align}
+	Under the null hypothesis, where $p_1 = p_2$:
+	\begin{align}
+		&\frac{1}{\sqrt{p(1 - p)}} \left(\sqrt{m} \hat{p}_1 -  \sqrt{n} \hat{p}_2 \right) \xrightarrow{m,n \rightarrow \infty}  N(0, 2);\\
+		&\frac{1}{\sqrt{p(1 - p)\left(\frac{1}{m} + \frac{1}{n} \right) }} \sqrt{\frac{1}{m} + \frac{1}{n}}\left(\sqrt{m} \hat{p}_1 -  \sqrt{n} \hat{p}_2 \right) \xrightarrow{m,n \rightarrow \infty}  N(0, 2);\\
+		&\frac{1}{\sqrt{p(1 - p)\left(\frac{1}{m} + \frac{1}{n} \right) }} \sqrt{m + n}\left( \frac{\hat{p}_1}{\sqrt{n}} -  \frac{\hat{p}_2}{\sqrt{m}} \right) \xrightarrow{m,n \rightarrow \infty}  N(0, 2);\\
+		&\frac{\hat{p}_1 - \hat{p}_2}{\sqrt{p(1 - p)\left(\frac{1}{m} + \frac{1}{n} \right) }} \xrightarrow{m,n \rightarrow \infty}  N(0, 1).
+	\end{align}
+	Now, using Slutsky's theorem, we can replace unknown $p$ with the estimator:
+	\begin{align}
+		\frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}(1 - \hat{p})\left(\frac{1}{m} + \frac{1}{n} \right) }} \xrightarrow{m,n \rightarrow \infty}  N(0, 1)
+	\end{align}
+	This is basically $\sqrt{W}$. Thus, the statistic $W$ is asymptotically distributed as $\chi_1^2$:
+	\begin{align}
+		W = \frac{(\hat{p}_1 - \hat{p}_2)^2}{\hat{p}(1 - \hat{p})\left(\frac{1}{m} + \frac{1}{n} \right) } \xrightarrow{m,n \rightarrow \infty}  \chi_1^2.
+	\end{align}
+	This fact can be used to test the hypothesis $p_1 = p_2$, using the quantiles of $\chi_1^2$ discributions. The two-sided p-value will be 
+	\begin{align}
+		p = 2 \min \Big\{F_{\chi^2_1}(W), 1 -  F_{\chi^2_1}(W) \Big\}.
+	\end{align}
+	\noindent 7.ii Algebra time
+	\begin{align}
+		&W^* = \frac{\left(S_1 - \frac{m S}{m + n} \right)^2}{ \frac{m S}{m + n}} + \frac{\left(S_2 - \frac{n S}{m + n} \right)^2}{ \frac{n S}{m + n}} + \frac{\left(F_1 - \frac{m F}{m + n} \right)^2}{ \frac{m F}{m + n}} + \frac{\left(F_2 - \frac{n F}{m + n} \right)^2}{ \frac{n S}{m + n}} = \\
+		& =  m \frac{\left(\hat{p}_1 - \hat{p}\right)^2}{\hat{p}} + n \frac{\left(\hat{p}_2 - \hat{p}\right)^2}{\hat{p}} + m \frac{\left(1 - \hat{p}_1 - (1 - \hat{p}) \right)^2}{1 - \hat{p}} + n \frac{\left(1 - \hat{p}_2 - (1 - \hat{p}) \right)^2}{1 - \hat{p}} = \\
+		& = \Big\{m \left(\hat{p}_1 - \hat{p}\right)^2 + n \left(\hat{p}_2 - \hat{p}\right)^2\Big\} \frac{1}{\hat{p}(1 - \hat{p})} = \Big\{m \hat{p}_1^2 + n \hat{p}_2^2 - 2 (m \hat{p}_1 + n \hat{p}_2) \hat{p} + (m + n) \hat{p}^2 \Big\}\frac{1}{\hat{p}(1 - \hat{p})} = \\
+		& = \Big\{m \hat{p}_1^2 + n \hat{p}_2^2 - (m \hat{p}_1 + n \hat{p}_2) \frac{m \hat{p}_1 + n \hat{p}_2}{n + m}  \Big\}\frac{1}{\hat{p}(1 - \hat{p})} = \frac{m n}{m + n}  \frac{(\hat{p}_1 - \hat{p}_2)^2}{\hat{p}(1 - \hat{p})}.
+	\end{align}
+	
+	\noindent 7.iii We will take ``Yes'' as Group 1, and ``No'' as Group 2. The Null and alternative hypotheses are
+	\begin{align}
+		H_0: p_1 = p_2, \quad H_A: p_1 > p_2.
+	\end{align}
+	Translating into notations of the previous part of the problem:
+	\begin{align}
+		&m = 40, \quad S_1 = 34, \quad F_1 = 6, \quad n = 35, \quad S_2 = 19, \quad F_2 = 16;\\
+		&\hat{p}_1 = \frac{34}{40}, \quad \hat{p}_2 = \frac{19}{35}, \quad \hat{p} = \frac{53}{75}, \quad W \approx 8.5
+	\end{align}
+	Calculating the p-value for a one-sided test, we find
+	\begin{align}
+		p = 1 - F_{\chi_1^2}(8.5) = 0.004,
+	\end{align}
+	which is sufficiently small to reject the Null hypothesis under $\alpha = 0.05$ and conclude that the use of carbolic acid reduces patient mortality.
+\end{document}
